@@ -1,0 +1,112 @@
+import { Link } from "react-router-dom";
+import { Clapperboard, Film, Instagram, Linkedin, Youtube } from "lucide-react";
+
+import { STUDIO_CONTACT } from "@/data/contact";
+
+const FOOTER_DISCIPLINES = [
+  "ANIMATIONS & MOTION",
+  "SHORT FORM & VIDEO",
+  "GRAPHIC & FLYER CREATIVES",
+] as const;
+
+const FOOTER_LINKS = [
+  { to: "/work", label: "Works" },
+  { to: "/#services", label: "Services" },
+  { to: "/about", label: "About" },
+  { to: "/work/motion", label: "Motion" },
+  { to: "/contact", label: "Contact us" },
+] as const;
+
+const SOCIAL_ICONS = {
+  Instagram,
+  YouTube: Youtube,
+  Behance: Film,
+  LinkedIn: Linkedin,
+} as const;
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative overflow-hidden border-t border-white/10 pt-14">
+      {/* Top Centered Brand & Discipline Strip */}
+      <div className="container flex flex-col items-center text-center">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-3 font-display text-lg font-semibold uppercase tracking-[0.2em] text-foreground transition-colors hover:text-primary"
+        >
+          <span
+            aria-hidden="true"
+            className="flex h-6 w-6 items-center justify-center rounded-tr-lg rounded-bl-sm bg-foreground text-background"
+          >
+            <Clapperboard className="h-3.5 w-3.5" />
+          </span>
+          <span>Zayne Studio</span>
+        </Link>
+
+        <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+          {FOOTER_DISCIPLINES.map((item) => (
+            <li key={item} className="inline-flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Horizontal Divider */}
+      <div className="mt-10 border-t border-white/10" />
+
+      {/* Middle Centered Navigation + Social Icon Squares */}
+      <div className="container flex flex-col items-center py-10 text-center">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm text-muted-foreground"
+        >
+          {FOOTER_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              to={link.to}
+              className="transition-colors hover:text-primary"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="mt-8 flex items-center justify-center gap-3.5">
+          {STUDIO_CONTACT.socials.map((social) => {
+            const Icon =
+              SOCIAL_ICONS[social.label as keyof typeof SOCIAL_ICONS] ?? Film;
+            return (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-secondary text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/45 hover:text-primary"
+              >
+                <Icon className="h-4 w-4" />
+              </a>
+            );
+          })}
+        </div>
+
+        <p className="mt-6 text-xs text-muted-foreground/80">
+          &copy; {year} Dir.Zayne &mdash; Zayne Editz &amp; Visuals
+        </p>
+      </div>
+
+      {/* Oversized Soft-Glowing Wordmark Banner Below Footer */}
+      <div className="footer-wordmark-backdrop relative flex w-full items-end justify-center overflow-hidden pt-2">
+        <p
+          aria-hidden="true"
+          className="footer-wordmark-text select-none whitespace-nowrap font-display text-[clamp(4.25rem,17.5vw,15rem)] font-bold uppercase leading-[0.82] tracking-[-0.03em] blur-[0.8px]"
+        >
+          DIR.ZAYNE
+        </p>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,241 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Play } from "lucide-react";
+
+import { FeaturedWorksDeck } from "@/components/FeaturedWorksDeck";
+import { ProcessSection } from "@/components/ProcessSection";
+import { ProjectPreviewDialog } from "@/components/ProjectPreviewDialog";
+import { ServicesSection } from "@/components/ServicesSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { Button } from "@/components/ui/button";
+import { STUDIO_CONTACT } from "@/data/contact";
+import { HERO_MEDIA, SHOWREEL } from "@/data/hero";
+import type { ProjectItem } from "@/data/projects";
+
+export function HomePage() {
+  const [activePreview, setActivePreview] = useState<ProjectItem | null>(null);
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <>
+      {/* Editorial Full-Bleed Hero */}
+      <section className="relative -mt-[72px] flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 sm:pt-28">
+        <img
+          src={HERO_MEDIA.backgroundUrl}
+          alt=""
+          aria-hidden="true"
+          className="hero-bg-image-fade pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90"
+        />
+        <div
+          aria-hidden="true"
+          className="hero-bg-overlay pointer-events-none absolute inset-0"
+        />
+
+        {/* Top Headline Block */}
+        <div className="container relative z-20 animate-hero-fade-up pt-2 sm:pt-4">
+          <p className="mb-2 text-sm font-medium text-foreground/90 sm:text-lg">
+            Hey <span aria-hidden="true">👋</span>, I&apos;m a Creative Director
+            &amp; Motion Designer
+          </p>
+          <h1 className="font-display text-[clamp(3.2rem,11.2vw,8.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-primary">
+            DIR.ZAYNE
+          </h1>
+        </div>
+
+        {/* Lower Editorial Stage: Metadata + Rising Center Portrait + Bio/Scroll */}
+        <div className="container relative z-20 mt-4 flex flex-1 flex-col justify-end">
+          <div className="relative grid items-end gap-8 pb-8 lg:grid-cols-[1fr_minmax(280px,420px)_1fr] lg:pb-10">
+            {/* Left Column: Year + Contact + Quick Actions */}
+            <div className="animate-hero-fade-up-delay order-2 flex flex-col justify-between gap-6 lg:order-1 lg:min-h-[280px]">
+              <p className="hidden text-xs font-medium tracking-widest text-muted-foreground lg:block">
+                &copy;{currentYear}
+              </p>
+
+              <div className="space-y-4">
+                <div className="space-y-1 text-xs sm:text-sm">
+                  <p className="text-muted-foreground">
+                    <span className="mr-2 font-semibold text-primary">E</span>
+                    <a
+                      href={`mailto:${STUDIO_CONTACT.email}`}
+                      className="text-foreground transition-colors hover:text-primary"
+                    >
+                      {STUDIO_CONTACT.email}
+                    </a>
+                  </p>
+                  <p className="text-muted-foreground">
+                    <span className="mr-2 font-semibold text-primary">S</span>
+                    <span className="text-foreground/90">
+                      120+ Projects &bull; 8 Yrs Exp
+                    </span>
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => setActivePreview(SHOWREEL)}
+                  >
+                    <Play className="h-3.5 w-3.5 fill-current" />
+                    Showreel 2025
+                  </Button>
+                  <Button asChild variant="outline" size="sm">
+                    <Link to="/work">
+                      View work
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+
+            {/* Center Column: Client Portrait Placeholder rising from bottom */}
+            <div className="pointer-events-none order-1 flex items-end justify-center self-end lg:order-2 lg:-mb-10">
+              <img
+                src={HERO_MEDIA.portraitUrl}
+                alt={HERO_MEDIA.portraitAlt}
+                className="hero-portrait-mask animate-hero-portrait-rise max-h-[340px] w-auto select-none object-contain object-bottom sm:max-h-[410px] lg:max-h-[470px]"
+              />
+            </div>
+
+            {/* Right Column: Animated Vertical Scroll Indicator + Bio + Slash Links */}
+            <div className="animate-hero-fade-up-delay order-3 flex flex-col justify-between gap-6 lg:min-h-[280px] lg:items-end lg:text-right">
+              <a
+                href="#services"
+                aria-label="Scroll to services"
+                className="hidden flex-col items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-primary lg:flex"
+              >
+                <span className="relative h-12 w-px overflow-hidden bg-white/15">
+                  <span className="animate-scroll-line absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-transparent via-primary to-transparent" />
+                </span>
+                <span className="[writing-mode:vertical-rl]">Scroll</span>
+              </a>
+
+              <div className="max-w-sm space-y-4 lg:text-left">
+                <p className="text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                  I craft cinematic video edits, kinetic motion design, and bold
+                  visual direction for brands, artists, and creators who refuse
+                  to blend in.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-muted-foreground">
+                  <Link
+                    to="/work"
+                    className="transition-colors hover:text-primary"
+                  >
+                    / Work
+                  </Link>
+                  <Link
+                    to="/work/motion"
+                    className="transition-colors hover:text-primary"
+                  >
+                    / Motion
+                  </Link>
+                  {STUDIO_CONTACT.socials.slice(0, 3).map((social) => (
+                    <a
+                      key={social.label}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-primary"
+                    >
+                      / {social.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="aurora-divider" />
+
+      {/* Services */}
+      <ServicesSection />
+
+      {/* Featured Work */}
+      <FeaturedWorksDeck onPreview={setActivePreview} />
+
+      <div className="aurora-divider" />
+
+      {/* Staggered Zig-Zag Process */}
+      <ProcessSection />
+
+      <div className="aurora-divider" />
+
+      {/* Testimonials */}
+      <TestimonialsSection />
+
+      {/* Bottom Editorial CTA */}
+      <section className="py-20 sm:py-24">
+        <div className="container">
+          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+            {/* Left Column: Ready to work with us ? + Email Pill */}
+            <div className="space-y-7">
+              <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl">
+                Ready to work
+                <br />
+                with us ?
+              </h2>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center rounded-full border border-primary/80 px-6 py-2.5 text-sm font-medium text-primary transition-all duration-200 hover:bg-primary hover:text-primary-foreground"
+              >
+                {STUDIO_CONTACT.email}
+              </Link>
+            </div>
+
+            {/* Right Column: Don't be boring + Two Compact Info Columns */}
+            <div className="space-y-8">
+              <h3 className="font-display text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl">
+                Don&apos;t
+                <br />
+                be boring
+              </h3>
+
+              <div className="grid gap-6 sm:grid-cols-2">
+                <div>
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    Zayne Studio
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    {STUDIO_CONTACT.location}
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    response : {STUDIO_CONTACT.responseTime.toLowerCase()}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    Direct Brief
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                    Video Editing, Motion Graphics, Flyers &amp; Visual Direction
+                  </p>
+                  <Link
+                    to="/contact"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                  >
+                    start a project
+                    <ArrowRight className="h-3 w-3" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ProjectPreviewDialog
+        project={activePreview}
+        open={Boolean(activePreview)}
+        onOpenChange={(open) => {
+          if (!open) setActivePreview(null);
+        }}
+      />
+    </>
+  );
+}

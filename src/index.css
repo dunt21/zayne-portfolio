@@ -1,0 +1,157 @@
+@import "./styles/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+  }
+}
+
+/* Live motion & hero animations */
+@keyframes motion-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+@keyframes kinetic-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0) scale(1.03);
+  }
+}
+
+@keyframes beat-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes hero-portrait-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 96px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-line-bounce {
+  0%,
+  100% {
+    transform: translateY(-35%);
+  }
+  50% {
+    transform: translateY(85%);
+  }
+}
+
+@keyframes marquee-go {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-come {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.animate-motion-scan {
+  animation: motion-scan 3.4s linear infinite;
+}
+
+.animate-kinetic-drift {
+  animation: kinetic-drift 4.5s ease-in-out infinite;
+}
+
+.animate-beat-bar {
+  animation: beat-bar 0.9s ease-in-out infinite;
+}
+
+.animate-hero-portrait-rise {
+  animation: hero-portrait-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade-up {
+  animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-fade-up-delay {
+  animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+}
+
+.animate-scroll-line {
+  animation: scroll-line-bounce 2s ease-in-out infinite;
+}
+
+.animate-marquee-go {
+  animation: marquee-go 26s linear infinite;
+}
+
+.animate-marquee-come {
+  animation: marquee-come 26s linear infinite;
+}
+
+.marquee-track:hover .animate-marquee-go,
+.marquee-track:hover .animate-marquee-come {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-motion-scan,
+  .animate-kinetic-drift,
+  .animate-beat-bar,
+  .animate-hero-portrait-rise,
+  .animate-hero-fade-up,
+  .animate-hero-fade-up-delay,
+  .animate-scroll-line,
+  .animate-marquee-go,
+  .animate-marquee-come {
+    animation: none;
+  }
+}

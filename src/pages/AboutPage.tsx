@@ -1,0 +1,71 @@
+import { Link } from "react-router-dom";
+
+import { ProcessSection } from "@/components/ProcessSection";
+import { TestimonialsSection } from "@/components/TestimonialsSection";
+import { ToolsMarquee } from "@/components/ToolsMarquee";
+import { HERO_MEDIA } from "@/data/hero";
+
+export function AboutPage() {
+  return (
+    <>
+      {/* Clean 2-Column Editorial Bio + Rounded Portrait */}
+      <section className="py-16 sm:py-24">
+        <div className="container grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Left: Name, Disciplines, Bio, Outlined Contacts Pill */}
+          <div className="max-w-xl">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+              Dir.Zayne
+            </h1>
+            <p className="mt-2.5 text-sm font-medium text-muted-foreground sm:text-base">
+              Creative Director | Motion Designer | Video Editor | Flyer Artist
+            </p>
+
+            <p className="mt-6 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Dedicated to crafting bold visual experiences that make artists
+              and brands unforgettable. At Zayne Editz &amp; Visuals, I combine
+              beat-driven video editing, kinetic motion graphics, and sharp
+              flyer design to turn raw concepts into high-impact stories.
+            </p>
+
+            <div className="mt-8">
+              <Link
+                to="/contact"
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-8 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-primary hover:text-primary"
+              >
+                Contacts
+              </Link>
+            </div>
+          </div>
+
+          {/* Right: Clean Rounded Portrait Card */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="relative aspect-[4/5] w-full max-w-[380px] overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_65%,hsl(var(--primary)/0.22),transparent_62%)]"
+              />
+              <img
+                src={HERO_MEDIA.portraitUrl}
+                alt={HERO_MEDIA.portraitAlt}
+                className="relative z-10 h-full w-full object-cover object-bottom"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="aurora-divider" />
+
+      {/* Two-Line Opposing Animated Tools Marquee */}
+      <ToolsMarquee />
+
+      <div className="aurora-divider" />
+
+      <ProcessSection />
+
+      <div className="aurora-divider" />
+
+      <TestimonialsSection />
+    </>
+  );
+}
