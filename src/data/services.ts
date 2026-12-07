@@ -1,3 +1,5 @@
+import { SITE_MEDIA } from "@/data/media";
+
 export type ServiceId =
   | "graphic-design"
   | "motion-graphics"
@@ -11,6 +13,9 @@ export interface ServiceItem {
   title: string;
   description: string;
   imageUrl: string;
+  imageSrcSet: string;
+  width: number;
+  height: number;
   imageAlt: string;
   workPath: string;
 }
@@ -21,16 +26,22 @@ export const SERVICES: ServiceItem[] = [
     title: "Graphic Design",
     description:
       "Bold brand visuals, event flyers, release cover art, and sharp typographic systems built to stand out.",
-    imageUrl: "/images/service-graphic.jpg",
+    imageUrl: SITE_MEDIA.services["graphic-design"].src,
+    imageSrcSet: SITE_MEDIA.services["graphic-design"].srcSet,
+    width: SITE_MEDIA.services["graphic-design"].width,
+    height: SITE_MEDIA.services["graphic-design"].height,
     imageAlt: "Graphic design print proofs, flyers, and posters on a studio desk",
-    workPath: "/work/brand",
+    workPath: "/work/graphic",
   },
   {
     id: "motion-graphics",
     title: "Motion Graphics",
     description:
       "Kinetic typography, title sequences, and dynamic graphic packages tailored for screens and campaigns.",
-    imageUrl: "/images/service-motion.jpg",
+    imageUrl: SITE_MEDIA.services["motion-graphics"].src,
+    imageSrcSet: SITE_MEDIA.services["motion-graphics"].srcSet,
+    width: SITE_MEDIA.services["motion-graphics"].width,
+    height: SITE_MEDIA.services["motion-graphics"].height,
     imageAlt: "Motion graphics workstation displaying 3D curves and kinetic frames",
     workPath: "/work/motion",
   },
@@ -39,7 +50,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Animations",
     description:
       "Fluid 2D and 3D sequences, product motion, and custom transitions engineered with expressive timing.",
-    imageUrl: "/images/service-animations.jpg",
+    imageUrl: SITE_MEDIA.services.animations.src,
+    imageSrcSet: SITE_MEDIA.services.animations.srcSet,
+    width: SITE_MEDIA.services.animations.width,
+    height: SITE_MEDIA.services.animations.height,
     imageAlt: "3D animation workstation with rig wireframe and spline timeline",
     workPath: "/work/motion",
   },
@@ -48,16 +62,22 @@ export const SERVICES: ServiceItem[] = [
     title: "Advertisement",
     description:
       "High-converting commercial spots, product teasers, and social ad creatives designed to hook attention fast.",
-    imageUrl: "/images/service-advertisement.jpg",
+    imageUrl: SITE_MEDIA.services.advertisement.src,
+    imageSrcSet: SITE_MEDIA.services.advertisement.srcSet,
+    width: SITE_MEDIA.services.advertisement.width,
+    height: SITE_MEDIA.services.advertisement.height,
     imageAlt: "Commercial advertising campaign layouts and visual proofs",
-    workPath: "/work/brand",
+    workPath: "/work/video",
   },
   {
     id: "videography",
     title: "Videography",
     description:
       "Cinematic camera direction, lighting composition, and crisp live-action capture for artists and brands.",
-    imageUrl: "/images/service-videography.jpg",
+    imageUrl: SITE_MEDIA.services.videography.src,
+    imageSrcSet: SITE_MEDIA.services.videography.srcSet,
+    width: SITE_MEDIA.services.videography.width,
+    height: SITE_MEDIA.services.videography.height,
     imageAlt: "Commercial film set with cinema camera and studio lighting",
     workPath: "/work/video",
   },
@@ -66,7 +86,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Video Editing",
     description:
       "Beat-synced cuts, narrative pacing, sound design, and filmic color grading from rough cut to master.",
-    imageUrl: "/images/service-editing.jpg",
+    imageUrl: SITE_MEDIA.services["video-editing"].src,
+    imageSrcSet: SITE_MEDIA.services["video-editing"].srcSet,
+    width: SITE_MEDIA.services["video-editing"].width,
+    height: SITE_MEDIA.services["video-editing"].height,
     imageAlt: "Filmmaker video editing desk with timeline and color scopes",
     workPath: "/work/video",
   },

@@ -1,5 +1,3 @@
-import { Link } from "react-router-dom";
-
 import { ProcessSection } from "@/components/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
@@ -26,15 +24,6 @@ export function AboutPage() {
               beat-driven video editing, kinetic motion graphics, and sharp
               flyer design to turn raw concepts into high-impact stories.
             </p>
-
-            <div className="mt-8">
-              <Link
-                to="/contact"
-                className="inline-flex items-center justify-center rounded-full border border-white/20 px-8 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:border-primary hover:text-primary"
-              >
-                Contacts
-              </Link>
-            </div>
           </div>
 
           {/* Right: Clean Rounded Portrait Card */}
@@ -45,9 +34,15 @@ export function AboutPage() {
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_65%,hsl(var(--primary)/0.22),transparent_62%)]"
               />
               <img
-                src={HERO_MEDIA.portraitUrl}
+                src={HERO_MEDIA.aboutPortraitUrl}
+                srcSet={HERO_MEDIA.aboutPortraitSrcSet}
+                sizes="(max-width: 768px) 340px, 380px"
+                width={HERO_MEDIA.aboutPortraitWidth}
+                height={HERO_MEDIA.aboutPortraitHeight}
+                loading="eager"
+                decoding="async"
                 alt={HERO_MEDIA.portraitAlt}
-                className="relative z-10 h-full w-full object-cover object-bottom"
+                className="relative z-10 h-full w-full object-cover object-top"
               />
             </div>
           </div>

@@ -5,11 +5,20 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export function Layout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      requestAnimationFrame(() => {
+        document
+          .getElementById(targetId)
+          ?.scrollIntoView({ behavior: "smooth" });
+      });
+      return;
+    }
     window.scrollTo({ top: 0 });
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return (
     <div className="page-ambient-canvas relative flex min-h-screen flex-col overflow-x-clip text-foreground">

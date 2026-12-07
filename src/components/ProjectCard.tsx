@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Calendar, Clock, Maximize2, Play } from "lucide-react";
+import { Clock, Eye, Maximize2, Play } from "lucide-react";
 
 import { LiveMotionStage } from "@/components/LiveMotionStage";
 import type { ProjectItem } from "@/data/projects";
@@ -12,6 +12,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onPreview }: ProjectCardProps) {
   const [hovered, setHovered] = useState(false);
+  const isVideo = project.mediaType === "video";
 
   return (
     <article
@@ -29,12 +30,21 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
         <button
           type="button"
           onClick={() => onPreview(project)}
-          aria-label={`Watch live preview for ${project.title}`}
+          aria-label={`Open preview for ${project.title}`}
           className="absolute inset-0 z-20 flex items-center justify-center bg-black/45 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
         >
           <span className="aurora-play-badge inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider">
-            <Play className="h-3.5 w-3.5 fill-current" />
-            Watch Live
+            {isVideo ? (
+              <>
+                <Play className="h-3.5 w-3.5 fill-current" />
+                Watch Live
+              </>
+            ) : (
+              <>
+                <Eye className="h-3.5 w-3.5" />
+                View Work
+              </>
+            )}
           </span>
         </button>
       </div>
@@ -52,24 +62,22 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
             <div className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 shrink-0 text-primary/80" />
               <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-foreground">{project.duration}</p>
-                <p className="text-[10px] text-muted-foreground">Runtime</p>
+                <p className="text-[11px] font-semibold text-foreground">
+                  {project.duration}
+                </p>
+                <p className="text-[10px] text-muted-foreground">
+                  {isVideo ? "Runtime" : "Quality"}
+                </p>
               </div>
             </div>
 
             <div className="flex items-center gap-1.5">
               <Maximize2 className="h-3.5 w-3.5 shrink-0 text-primary/80" />
               <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-foreground">{project.aspectRatio}</p>
+                <p className="text-[11px] font-semibold text-foreground">
+                  {project.aspectRatio}
+                </p>
                 <p className="text-[10px] text-muted-foreground">Format</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 shrink-0 text-primary/80" />
-              <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-foreground">{project.year}</p>
-                <p className="text-[10px] text-muted-foreground">Year</p>
               </div>
             </div>
           </div>
@@ -79,7 +87,7 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
           to={`/work/project/${project.slug}`}
           className="shrink-0 rounded-full border border-white/10 bg-secondary px-4 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/50 hover:bg-primary hover:text-primary-foreground"
         >
-          {project.tag}
+          {project.subCategory}
         </Link>
       </div>
     </article>

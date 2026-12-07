@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CheckCircle2, Mail, Send } from "lucide-react";
+import { CheckCircle2, Send } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -40,16 +40,6 @@ export function ContactPage() {
 
   const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
-
-  const buildMailtoHref = () => {
-    const subject = encodeURIComponent(
-      `Project Inquiry${projectType ? ` (${projectType})` : ""} — ${name || "New Client"}`,
-    );
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nProject Type: ${projectType || "Not specified"}\n\n${message}`,
-    );
-    return `mailto:${STUDIO_CONTACT.email}?subject=${subject}&body=${body}`;
-  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -220,24 +210,16 @@ export function ContactPage() {
                 />
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
-                <Button
-                  type="submit"
-                  className="flex-1"
-                  disabled={submitState.status === "submitting"}
-                >
-                  <Send className="h-4 w-4" />
-                  {submitState.status === "submitting"
-                    ? "Sending..."
-                    : "Send message"}
-                </Button>
-                <Button asChild type="button" variant="outline">
-                  <a href={buildMailtoHref()}>
-                    <Mail className="h-4 w-4" />
-                    Email App
-                  </a>
-                </Button>
-              </div>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={submitState.status === "submitting"}
+              >
+                <Send className="h-4 w-4" />
+                {submitState.status === "submitting"
+                  ? "Sending..."
+                  : "Send message"}
+              </Button>
 
               {submitState.status === "sent" && (
                 <div
@@ -248,7 +230,7 @@ export function ContactPage() {
                   <span>
                     {submitState.mode === "endpoint"
                       ? "Message sent! Dir.Zayne will get back to you within 24 hours."
-                      : "Inquiry captured! Add VITE_CONTACT_ENDPOINT in .env (Formspree or Web3Forms) to deliver directly, or click Email App."}
+                      : "Inquiry received! Add VITE_CONTACT_ENDPOINT in .env (Formspree or Web3Forms) to forward submissions directly to your inbox."}
                   </span>
                 </div>
               )}

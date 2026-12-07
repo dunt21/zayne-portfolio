@@ -1,15 +1,22 @@
-import { useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { ProjectCard } from "@/components/ProjectCard";
-import { ProjectPreviewDialog } from "@/components/ProjectPreviewDialog";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   CATEGORY_META,
+  CATEGORY_SUBFOLDERS,
   PROJECTS,
   type ProjectCategory,
   type ProjectItem,
 } from "@/data/projects";
+import { cn } from "@/lib/utils";
+
+const ProjectPreviewDialog = lazy(() =>
+  import("@/components/ProjectPreviewDialog").then((m) => ({
+    default: m.ProjectPreviewDialog,
+  }))
+);
 
 type FilterCategory = "all" | ProjectCategory;
 
@@ -17,24 +24,50 @@ const VALID_CATEGORIES = new Set<FilterCategory>([
   "all",
   "video",
   "motion",
-  "brand",
+  "graphic",
+  "led",
 ]);
 
 export function WorkPage() {
   const { category } = useParams<{ category?: string }>();
   const navigate = useNavigate();
   const [activePreview, setActivePreview] = useState<ProjectItem | null>(null);
+  const [activeSubFolder, setActiveSubFolder] = useState<string>("all");
 
+  const resolvedParam = category === "brand" ? "graphic" : category;
   const currentCategory: FilterCategory =
-    category && VALID_CATEGORIES.has(category as FilterCategory)
-      ? (category as FilterCategory)
+    resolvedParam && VALID_CATEGORIES.has(resolvedParam as FilterCategory)
+      ? (resolvedParam as FilterCategory)
       : "all";
 
+  useEffect(() => {
+    setActiveSubFolder("all");
+  }, [currentCategory]);
+
   const meta = CATEGORY_META[currentCategory];
-  const filteredProjects =
-    currentCategory === "all"
-      ? PROJECTS
-      : PROJECTS.filter((project) => project.category === currentCategory);
+
+  const categoryProjects = useMemo(
+    () =>
+      currentCategory === "all"
+        ? PROJECTS
+        : PROJECTS.filter((project) => project.category === currentCategory),
+    [currentCategory]
+  );
+
+  const subFolders = useMemo(
+    () =>
+      currentCategory === "all"
+        ? []
+        : CATEGORY_SUBFOLDERS[currentCategory],
+    [currentCategory]
+  );
+
+  const filteredProjects = useMemo(() => {
+    if (activeSubFolder === "all") return categoryProjects;
+    return categoryProjects.filter(
+      (project) => project.subCategory === activeSubFolder
+    );
+  }, [categoryProjects, activeSubFolder]);
 
   const handleCategoryChange = (value: string) => {
     if (value === "all") {
@@ -64,21 +97,71 @@ export function WorkPage() {
           onValueChange={handleCategoryChange}
           className="mt-10"
         >
-          <TabsList aria-label="Filter projects by category">
+          <TabsList
+            aria-label="Filter projects by category"
+            className="flex h-auto flex-wrap justify-start gap-2 rounded-none border-0 bg-transparent p-0"
+          >
             <TabsTrigger value="all">All ({PROJECTS.length})</TabsTrigger>
-            <TabsTrigger value="motion">
-              Motion Design (
-              {PROJECTS.filter((p) => p.category === "motion").length})
-            </TabsTrigger>
             <TabsTrigger value="video">
               Video Editing (
               {PROJECTS.filter((p) => p.category === "video").length})
             </TabsTrigger>
-            <TabsTrigger value="brand">
-              Brand ({PROJECTS.filter((p) => p.category === "brand").length})
+            <TabsTrigger value="motion">
+              Motion Design (
+              {PROJECTS.filter((p) => p.category === "motion").length})
+            </TabsTrigger>
+            <TabsTrigger value="graphic">
+              Graphic Design (
+              {PROJECTS.filter((p) => p.category === "graphic").length})
+            </TabsTrigger>
+            <TabsTrigger value="led">
+              LED Visuals ({PROJECTS.filter((p) => p.category === "led").length})
             </TabsTrigger>
           </TabsList>
         </Tabs>
+
+        {/* Subfolder Filter Pills for Categories with Nested Folders */}
+        {subFolders.length > 0 && (
+          <div
+            role="group"
+            aria-label={`Filter ${meta.label} by subfolder`}
+            className="mt-5 flex flex-wrap items-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => setActiveSubFolder("all")}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
+                activeSubFolder === "all"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-white/10 bg-secondary text-muted-foreground hover:border-primary/40 hover:text-foreground"
+              )}
+            >
+              All {meta.label} ({categoryProjects.length})
+            </button>
+            {subFolders.map((sub) => {
+              const count = categoryProjects.filter(
+                (p) => p.subCategory === sub
+              ).length;
+              const isSelected = activeSubFolder === sub;
+              return (
+                <button
+                  key={sub}
+                  type="button"
+                  onClick={() => setActiveSubFolder(sub)}
+                  className={cn(
+                    "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors",
+                    isSelected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-white/10 bg-secondary text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                  )}
+                >
+                  {sub} ({count})
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         <div className="mt-10 grid gap-x-7 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
@@ -91,13 +174,17 @@ export function WorkPage() {
         </div>
       </div>
 
-      <ProjectPreviewDialog
-        project={activePreview}
-        open={Boolean(activePreview)}
-        onOpenChange={(open) => {
-          if (!open) setActivePreview(null);
-        }}
-      />
+      {activePreview && (
+        <Suspense fallback={null}>
+          <ProjectPreviewDialog
+            project={activePreview}
+            open={Boolean(activePreview)}
+            onOpenChange={(open) => {
+              if (!open) setActivePreview(null);
+            }}
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

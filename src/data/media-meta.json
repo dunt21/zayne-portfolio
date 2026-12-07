@@ -1,0 +1,740 @@
+{
+  "showreel-2025": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 10.97,
+    "duration": "00:11",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": true
+  },
+  "video-brand-ads-the-night-vendor": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 80.23,
+    "duration": "01:20",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": true
+  },
+  "video-brand-ads-powercare-ad-the-control-updated": {
+    "width": 3840,
+    "height": 2160,
+    "durationSec": 60.46,
+    "duration": "01:00",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "video-products-alpha-package": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 19.29,
+    "duration": "00:19",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-products-alpha-pack-11": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 23.08,
+    "duration": "00:23",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-products-mega-cc-1": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 6.17,
+    "duration": "00:06",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-products-mega-cc-11": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 16.19,
+    "duration": "00:16",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-events-tequilla-bee": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 108.84,
+    "duration": "01:49",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-events-triva-and-games-1": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 64.26,
+    "duration": "01:04",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-teasers-anniverssary-ad-final": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 35.8,
+    "duration": "00:36",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "video-teasers-aseda-teaser-cm": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 74.86,
+    "duration": "01:15",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "video-teasers-faith-chorale-concert-loading": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 52.42,
+    "duration": "00:52",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "video-teasers-intro-rev-linda-barry-adjokatse": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 106.07,
+    "duration": "01:46",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-ads-black-friday-motion-1": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.17,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-ads-black-friday-motion-2": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.17,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-ads-black-friday-motion-3": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.17,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-ads-black-friday-motion-4": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.17,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-4-wizkid-asake": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": true
+  },
+  "motion-events-1-jogodo": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 29.89,
+    "duration": "00:30",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-3-raindance": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-5-shake-it-to-the-max": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-7-feza": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-8-kidd-carder-mavo": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.36,
+    "duration": "00:30",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-9love-egbugomo": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-10-gunna": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-10-gunnaup": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 45.27,
+    "duration": "00:45",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-over": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-rema-calm-down": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 30.7,
+    "duration": "00:31",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-events-comp-3-1": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 7.8,
+    "duration": "00:08",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-events-intro": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 4.07,
+    "duration": "00:04",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-events-kofi-preprah-slide": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 8.3,
+    "duration": "00:08",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-events-mmm-video-ad": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 24.09,
+    "duration": "00:24",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-events-valentine-animations": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 6.14,
+    "duration": "00:06",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-phantomgraphy": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.38,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": true
+  },
+  "motion-logo-animations-aseda-logo-bg": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 4.27,
+    "duration": "00:04",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-ii": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 59.99,
+    "duration": "01:00",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-logo-1-all-stars": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 6.25,
+    "duration": "00:06",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-meghosa": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.17,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-weygey-hey-intro": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 3.37,
+    "duration": "00:03",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-what-dey-go-on-intro": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 10.01,
+    "duration": "00:10",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-logo-animations-youth-unfiltered-intro": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 7.15,
+    "duration": "00:07",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-lower-thirds-african-teams": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 40.04,
+    "duration": "00:40",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-lower-thirds-lawyer-kwabena-mensah": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 10,
+    "duration": "00:10",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-montages-intro-with-sound": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 8.92,
+    "duration": "00:09",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-montages-shege-vibe-montage": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 23.04,
+    "duration": "00:23",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "motion-products-your-drinks-one-smart-platform": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 43.07,
+    "duration": "00:43",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-alpha-package-cedi": {
+    "width": 3000,
+    "height": 3500,
+    "durationSec": 8.11,
+    "duration": "00:08",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-from-drinks-to-djs": {
+    "width": 1500,
+    "height": 2000,
+    "durationSec": 9.29,
+    "duration": "00:09",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-enjoy-amazing-offers-order-now": {
+    "width": 1500,
+    "height": 2000,
+    "durationSec": 5.96,
+    "duration": "00:06",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-nana-s-shito-ad-portrait": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.02,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-grs": {
+    "width": 3000,
+    "height": 3500,
+    "durationSec": 10.01,
+    "duration": "00:10",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-mini-curl": {
+    "width": 3000,
+    "height": 3500,
+    "durationSec": 9.98,
+    "duration": "00:10",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-mini-curl-no-price": {
+    "width": 3000,
+    "height": 3500,
+    "durationSec": 10.01,
+    "duration": "00:10",
+    "aspectRatio": "4:5",
+    "hasAnimationWebm": false
+  },
+  "motion-products-conditioner-raw-cut": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 12.25,
+    "duration": "00:12",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-curl-definer-raw-cut": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 13.03,
+    "duration": "00:13",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-leave-in-raw-cut": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 12.89,
+    "duration": "00:13",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-shampoo-raw-cut": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 10.13,
+    "duration": "00:10",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-c2": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 21.42,
+    "duration": "00:21",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-c3": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 23.1,
+    "duration": "00:23",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-c4": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 23.59,
+    "duration": "00:24",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-c5": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 24.26,
+    "duration": "00:24",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-c6": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 20.01,
+    "duration": "00:20",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-5": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 24.96,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-6": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 24.88,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-7": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.08,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-8": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 24.29,
+    "duration": "00:24",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-9": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.17,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-10": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.17,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "motion-products-black-friday-motion-11": {
+    "width": 1080,
+    "height": 1920,
+    "durationSec": 25.17,
+    "duration": "00:25",
+    "aspectRatio": "9:16",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-spirit-fire-2": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 86.88,
+    "duration": "01:27",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": true
+  },
+  "led-stage-visuals-burn": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 90.17,
+    "duration": "01:30",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-first-song-visual": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 100.03,
+    "duration": "01:40",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-second-song-visuals": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 100.03,
+    "duration": "01:40",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-last-song-visual": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 98.54,
+    "duration": "01:39",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-mr-odogwu": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 60.2,
+    "duration": "01:00",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "led-stage-visuals-yesu-copy": {
+    "width": 1920,
+    "height": 1080,
+    "durationSec": 7.88,
+    "duration": "00:08",
+    "aspectRatio": "16:9",
+    "hasAnimationWebm": false
+  },
+  "graphic-branding-coco-spa-t-shirt-black": {
+    "width": 4864,
+    "height": 3242,
+    "aspectRatio": "16:9"
+  },
+  "graphic-branding-coco-spa-t-shirt-orange": {
+    "width": 4864,
+    "height": 3242,
+    "aspectRatio": "16:9"
+  },
+  "graphic-branding-coco-spa-t-shirt-white": {
+    "width": 4864,
+    "height": 3242,
+    "aspectRatio": "16:9"
+  },
+  "graphic-branding-tent-mk": {
+    "width": 4500,
+    "height": 3000,
+    "aspectRatio": "16:9"
+  },
+  "graphic-branding-sampling-table-31-5-x-31-5-inches": {
+    "width": 9450,
+    "height": 9450,
+    "aspectRatio": "1:1"
+  },
+  "graphic-branding-sampling-table-31-5-x-11-5-inches": {
+    "width": 9450,
+    "height": 3450,
+    "aspectRatio": "2.39:1"
+  },
+  "graphic-branding-sampling-table-31-5-x-15": {
+    "width": 4500,
+    "height": 9450,
+    "aspectRatio": "9:16"
+  },
+  "graphic-cover-arts-cover-artsstraight-from-mars": {
+    "width": 1500,
+    "height": 1500,
+    "aspectRatio": "1:1"
+  },
+  "graphic-cover-arts-ajeii": {
+    "width": 1500,
+    "height": 1500,
+    "aspectRatio": "1:1"
+  },
+  "graphic-cover-arts-kiss-your-hand": {
+    "width": 1500,
+    "height": 1500,
+    "aspectRatio": "1:1"
+  },
+  "graphic-church-flyers-ignite-lbu-2": {
+    "width": 1800,
+    "height": 2400,
+    "aspectRatio": "4:5"
+  },
+  "graphic-church-flyers-8x8-banner": {
+    "width": 6912,
+    "height": 6912,
+    "aspectRatio": "1:1"
+  },
+  "graphic-church-flyers-awareness-flyer-1": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-church-flyers-awareness-flyer-2": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-church-flyers-awareness-flyer-4": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-church-flyers-christmas-convention-flyer": {
+    "width": 1500,
+    "height": 2100,
+    "aspectRatio": "9:16"
+  },
+  "graphic-church-flyers-christmas-convention-5": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-church-flyers-cross-over": {
+    "width": 900,
+    "height": 1200,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyersartboard-1": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyersartboard-1-copy": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyerssocial-flyer-1": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyerssocial-flyer-1-copy": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyerssocial-flyer-1-copy-2": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-corporate-flyers-flyerssocial-flyer-1-copy-3": {
+    "width": 1800,
+    "height": 2100,
+    "aspectRatio": "4:5"
+  },
+  "graphic-logos-african-root-worldwide-logo": {
+    "width": 1200,
+    "height": 1200,
+    "aspectRatio": "1:1"
+  },
+  "graphic-logos-ge-agrivista-logo": {
+    "width": 1200,
+    "height": 1200,
+    "aspectRatio": "1:1"
+  }
+}

@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "media:inspect": "node scripts/inspect-media.mjs",
+    "media:images": "node scripts/optimize-images.mjs",
+    "media:videos": "node scripts/optimize-videos.mjs",
+    "media:upload": "node scripts/upload-cloudinary.mjs && node scripts/sync-media-data.mjs",
+    "media:sync": "node scripts/sync-media-data.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.6",
@@ -24,15 +29,21 @@
     "tailwind-merge": "^3.0.1"
   },
   "devDependencies": {
+    "@types/node": "^22.10.1",
     "@types/react": "^19.0.8",
     "@types/react-dom": "^19.0.3",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
+    "cloudinary": "^2.11.0",
+    "dotenv": "^18.0.10",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "lighthouse": "^13.7.0",
     "postcss": "^8.5.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "tailwindcss-animate": "^1.0.7",
     "typescript": "~5.7.2",
-    "vite": "^6.1.0",
-    "@types/node": "^22.10.1"
+    "vite": "^6.1.0"
   }
 }

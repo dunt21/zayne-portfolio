@@ -6,12 +6,15 @@ import {
   ArrowUpRight,
   Bookmark,
   Camera,
+  Eye,
   Play,
 } from "lucide-react";
 
 import { LiveMotionStage } from "@/components/LiveMotionStage";
 import { Button } from "@/components/ui/button";
-import { PROJECTS, type ProjectItem } from "@/data/projects";
+import { HERO_MEDIA } from "@/data/hero";
+import { FEATURED_PROJECTS } from "@/data/featured";
+import type { ProjectItem } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 interface FeaturedWorksDeckProps {
@@ -33,6 +36,7 @@ function DeckCard({
 }) {
   const isCenter = position === "center";
   const isInteractiveWing = position === "left" || position === "right";
+  const isVideo = project.mediaType === "video";
 
   const toolBadges = project.tools.slice(0, 2).map((tool) =>
     tool
@@ -43,8 +47,12 @@ function DeckCard({
       .toUpperCase()
   );
 
+  const [hovered, setHovered] = useState(false);
+
   return (
     <article
+      onMouseEnter={() => isCenter && setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       onClick={() => {
         if (isInteractiveWing) {
           onSelect();
@@ -70,7 +78,7 @@ function DeckCard({
           <span className="flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-secondary font-display text-[11px] font-bold text-primary">
             Z
           </span>
-          {project.tag}
+          {project.subCategory}
         </span>
 
         <button
@@ -79,41 +87,58 @@ function DeckCard({
             e.stopPropagation();
             onPreview(project);
           }}
-          aria-label={`Watch live preview for ${project.title}`}
+          aria-label={`Open preview for ${project.title}`}
           className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-secondary text-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           <Bookmark className="h-3.5 w-3.5" />
         </button>
       </div>
 
-      {/* Preview Frame */}
+      {/* Real Media Preview Frame */}
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-background">
         <LiveMotionStage
           project={project}
           mode="card"
-          autoPlay={isCenter}
+          autoPlay={isCenter && hovered}
           className="h-44 rounded-none border-0"
         />
         {isCenter && (
           <button
             type="button"
             onClick={() => onPreview(project)}
-            aria-label={`Play ${project.title} live preview`}
-            className="group/play absolute inset-0 z-20 flex items-center justify-center bg-black/25 opacity-0 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
+            aria-label={`Preview ${project.title}`}
+            className="group/play absolute inset-0 z-20 flex items-center justify-center bg-black/30 opacity-0 transition-opacity duration-200 hover:opacity-100 focus-visible:opacity-100"
           >
             <span className="aurora-play-badge inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider">
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Watch Live
+              {isVideo ? (
+                <>
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Watch Live
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5" />
+                  View Work
+                </>
+              )}
             </span>
           </button>
         )}
       </div>
 
-      {/* Overlapping Circular Studio Avatar + Mini Camera Badge */}
+      {/* Overlapping Circular Creator Portrait + Camera Badge */}
       <div className="relative z-20 -mt-7 ml-3 flex items-end gap-1.5">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-card bg-secondary font-display text-base font-bold text-primary shadow-lg">
-          DZ
-        </div>
+        <img
+          src={HERO_MEDIA.aboutPortraitUrl}
+          srcSet={HERO_MEDIA.aboutPortraitSrcSet}
+          sizes="56px"
+          width={56}
+          height={56}
+          loading="lazy"
+          decoding="async"
+          alt={HERO_MEDIA.portraitAlt}
+          className="h-14 w-14 rounded-full border-[3px] border-card bg-secondary object-cover object-top shadow-lg"
+        />
         <span
           aria-hidden="true"
           className="-ml-4 mb-0.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground"
@@ -134,14 +159,13 @@ function DeckCard({
           {project.client} &middot; {project.tag}
         </p>
 
-        {/* Bottom Metadata + Circular Badges */}
         <div className="mt-5 flex items-end justify-between border-t border-white/10 pt-3.5">
           <div>
             <p className="text-xs font-semibold text-foreground">
               {project.duration} &bull; {project.aspectRatio}
             </p>
             <p className="text-[11px] text-muted-foreground">
-              Master Showcase
+              {project.subCategory}
             </p>
           </div>
 
@@ -172,26 +196,25 @@ function DeckCard({
 }
 
 /**
- * Tightly stacked, fanned interactive project deck with top-edge depth cards
- * and tilted left/right wings tucked behind the front showcase card.
+ * Stacked interactive project deck on the landing page displaying real client media assets.
  */
 export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const total = PROJECTS.length;
+  const total = FEATURED_PROJECTS.length;
 
   const leftIndex = (activeIndex - 1 + total) % total;
   const rightIndex = (activeIndex + 1) % total;
   const backNearIndex = (activeIndex + 2) % total;
   const backFarIndex = (activeIndex + 3) % total;
 
-  const activeProject = PROJECTS[activeIndex];
+  const activeProject = FEATURED_PROJECTS[activeIndex];
+  const isVideo = activeProject.mediaType === "video";
 
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + total) % total);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % total);
 
   return (
     <section className="relative overflow-hidden py-20">
-
       <div className="container relative z-10">
         {/* Top Row: Editorial Heading + Category Quick Links */}
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -204,17 +227,20 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
               <span className="text-primary">visual works</span>
             </h2>
             <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-              Click either side card in the stack to bring it forward, watch the
-              live reel, or open the full breakdown.
+              Click either side card in the stack to bring it forward, preview
+              the real production asset, or browse every category in Works.
             </p>
           </div>
 
           <div className="flex flex-wrap gap-2">
             <Button asChild variant="outline" size="sm">
-              <Link to="/work/motion">Motion Reels</Link>
+              <Link to="/work/motion">Motion Design</Link>
             </Button>
             <Button asChild variant="outline" size="sm">
-              <Link to="/work/video">Video Edits</Link>
+              <Link to="/work/video">Video Editing</Link>
+            </Button>
+            <Button asChild variant="outline" size="sm">
+              <Link to="/work/graphic">Graphic Design</Link>
             </Button>
             <Button asChild size="sm">
               <Link to="/work">
@@ -228,25 +254,25 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
         {/* Overlapping Fanned Card Stack Stage */}
         <div className="relative mx-auto flex items-center justify-center py-6 lg:h-[470px] lg:max-w-[820px]">
           <DeckCard
-            project={PROJECTS[backFarIndex]}
+            project={FEATURED_PROJECTS[backFarIndex]}
             position="back-far"
             onSelect={() => {}}
             onPreview={onPreview}
           />
           <DeckCard
-            project={PROJECTS[backNearIndex]}
+            project={FEATURED_PROJECTS[backNearIndex]}
             position="back-near"
             onSelect={() => {}}
             onPreview={onPreview}
           />
           <DeckCard
-            project={PROJECTS[leftIndex]}
+            project={FEATURED_PROJECTS[leftIndex]}
             position="left"
             onSelect={() => setActiveIndex(leftIndex)}
             onPreview={onPreview}
           />
           <DeckCard
-            project={PROJECTS[rightIndex]}
+            project={FEATURED_PROJECTS[rightIndex]}
             position="right"
             onSelect={() => setActiveIndex(rightIndex)}
             onPreview={onPreview}
@@ -273,20 +299,24 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
               <ArrowLeft className="h-4 w-4" />
             </Button>
 
-            <div className="flex items-center gap-2">
-              {PROJECTS.map((item, idx) => (
+            <div className="flex items-center gap-0.5">
+              {FEATURED_PROJECTS.map((item, idx) => (
                 <button
                   key={item.slug}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Show ${item.title}`}
-                  className={cn(
-                    "h-2 rounded-full transition-all duration-300",
-                    idx === activeIndex
-                      ? "w-7 bg-primary"
-                      : "w-2 bg-white/20 hover:bg-primary/55"
-                  )}
-                />
+                  className="flex h-7 min-w-7 items-center justify-center rounded-full px-1"
+                >
+                  <span
+                    className={cn(
+                      "block h-2 rounded-full transition-all duration-300",
+                      idx === activeIndex
+                        ? "w-7 bg-primary"
+                        : "w-2 bg-white/25 hover:bg-primary/55"
+                    )}
+                  />
+                </button>
               ))}
             </div>
 
@@ -308,8 +338,17 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
               size="sm"
               onClick={() => onPreview(activeProject)}
             >
-              <Play className="h-3.5 w-3.5 fill-current" />
-              Watch Live
+              {isVideo ? (
+                <>
+                  <Play className="h-3.5 w-3.5 fill-current" />
+                  Watch Live
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5" />
+                  View Work
+                </>
+              )}
             </Button>
             <Button asChild variant="outline" size="sm">
               <Link to={`/work/project/${activeProject.slug}`}>
@@ -323,3 +362,4 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
     </section>
   );
 }
+

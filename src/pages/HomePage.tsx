@@ -1,16 +1,34 @@
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 
-import { FeaturedWorksDeck } from "@/components/FeaturedWorksDeck";
-import { ProcessSection } from "@/components/ProcessSection";
-import { ProjectPreviewDialog } from "@/components/ProjectPreviewDialog";
+import { DeferredSection } from "@/components/DeferredSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { Button } from "@/components/ui/button";
 import { STUDIO_CONTACT } from "@/data/contact";
 import { HERO_MEDIA, SHOWREEL } from "@/data/hero";
 import type { ProjectItem } from "@/data/projects";
+
+const FeaturedWorksDeck = lazy(() =>
+  import("@/components/FeaturedWorksDeck").then((m) => ({
+    default: m.FeaturedWorksDeck,
+  }))
+);
+const ProcessSection = lazy(() =>
+  import("@/components/ProcessSection").then((m) => ({
+    default: m.ProcessSection,
+  }))
+);
+const TestimonialsSection = lazy(() =>
+  import("@/components/TestimonialsSection").then((m) => ({
+    default: m.TestimonialsSection,
+  }))
+);
+const ProjectPreviewDialog = lazy(() =>
+  import("@/components/ProjectPreviewDialog").then((m) => ({
+    default: m.ProjectPreviewDialog,
+  }))
+);
 
 export function HomePage() {
   const [activePreview, setActivePreview] = useState<ProjectItem | null>(null);
@@ -22,6 +40,12 @@ export function HomePage() {
       <section className="relative -mt-[72px] flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 sm:pt-28">
         <img
           src={HERO_MEDIA.backgroundUrl}
+          srcSet={HERO_MEDIA.backgroundSrcSet}
+          sizes="100vw"
+          width={HERO_MEDIA.backgroundWidth}
+          height={HERO_MEDIA.backgroundHeight}
+          loading="eager"
+          decoding="async"
           alt=""
           aria-hidden="true"
           className="hero-bg-image-fade pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90"
@@ -89,10 +113,17 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Center Column: Client Portrait Placeholder rising from bottom */}
+            {/* Center Column: Client Portrait rising from bottom */}
             <div className="pointer-events-none order-1 flex items-end justify-center self-end lg:order-2 lg:-mb-10">
               <img
                 src={HERO_MEDIA.portraitUrl}
+                srcSet={HERO_MEDIA.portraitSrcSet}
+                sizes="(max-width: 768px) 340px, 470px"
+                width={HERO_MEDIA.portraitWidth}
+                height={HERO_MEDIA.portraitHeight}
+                fetchPriority="high"
+                loading="eager"
+                decoding="async"
                 alt={HERO_MEDIA.portraitAlt}
                 className="hero-portrait-mask animate-hero-portrait-rise max-h-[340px] w-auto select-none object-contain object-bottom sm:max-h-[410px] lg:max-h-[470px]"
               />
@@ -152,23 +183,37 @@ export function HomePage() {
       <div className="aurora-divider" />
 
       {/* Services */}
-      <ServicesSection />
+      <div className="below-fold-section">
+        <ServicesSection />
+      </div>
 
-      {/* Featured Work */}
-      <FeaturedWorksDeck onPreview={setActivePreview} />
+      {/* Featured Work (deferred until near viewport) */}
+      <DeferredSection minHeight={720}>
+        <Suspense fallback={null}>
+          <FeaturedWorksDeck onPreview={setActivePreview} />
+        </Suspense>
+      </DeferredSection>
 
       <div className="aurora-divider" />
 
-      {/* Staggered Zig-Zag Process */}
-      <ProcessSection />
+      {/* Staggered Zig-Zag Process (deferred until near viewport) */}
+      <DeferredSection minHeight={640}>
+        <Suspense fallback={null}>
+          <ProcessSection />
+        </Suspense>
+      </DeferredSection>
 
       <div className="aurora-divider" />
 
-      {/* Testimonials */}
-      <TestimonialsSection />
+      {/* Testimonials (deferred until near viewport) */}
+      <DeferredSection minHeight={580}>
+        <Suspense fallback={null}>
+          <TestimonialsSection />
+        </Suspense>
+      </DeferredSection>
 
       {/* Bottom Editorial CTA */}
-      <section className="py-20 sm:py-24">
+      <section className="below-fold-section py-20 sm:py-24">
         <div className="container">
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
             {/* Left Column: Ready to work with us ? + Email Pill */}
@@ -229,13 +274,17 @@ export function HomePage() {
         </div>
       </section>
 
-      <ProjectPreviewDialog
-        project={activePreview}
-        open={Boolean(activePreview)}
-        onOpenChange={(open) => {
-          if (!open) setActivePreview(null);
-        }}
-      />
+      {activePreview && (
+        <Suspense fallback={null}>
+          <ProjectPreviewDialog
+            project={activePreview}
+            open={Boolean(activePreview)}
+            onOpenChange={(open) => {
+              if (!open) setActivePreview(null);
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

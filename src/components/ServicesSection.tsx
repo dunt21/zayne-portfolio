@@ -92,8 +92,13 @@ export function ServicesSection() {
                     <div className="relative -mt-0.5 aspect-[4/3] w-full overflow-hidden rounded-[20px] bg-background">
                       <img
                         src={service.imageUrl}
+                        srcSet={service.imageSrcSet}
+                        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 44vw, 340px"
+                        width={service.width}
+                        height={service.height}
                         alt={service.imageAlt}
                         loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />
                     </div>

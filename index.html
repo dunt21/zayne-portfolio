@@ -7,14 +7,31 @@
       name="description"
       content="Dir.Zayne — Creative Director, Editor & Motion Designer. Zayne Editz and Visuals crafts cinematic stories through video, motion, and brand direction."
     />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#050706" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
     <title>Dir.Zayne — Zayne Editz &amp; Visuals</title>
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/images/hero/portrait-480.webp 480w, /images/hero/portrait-800.webp 800w"
+      imagesizes="(max-width: 768px) 360px, 500px"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="bg-background text-foreground antialiased">
     <div id="root"></div>

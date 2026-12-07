@@ -125,7 +125,11 @@ export function TestimonialsSection() {
         </button>
 
         <div
+          role="progressbar"
           aria-label={`Testimonial ${activeIndex + 1} of ${total}`}
+          aria-valuemin={1}
+          aria-valuemax={total}
+          aria-valuenow={activeIndex + 1}
           className="h-0.5 w-44 overflow-hidden rounded-full bg-white/15 sm:w-64"
         >
           <div
