@@ -293,9 +293,9 @@ export function HeroAuroraStage() {
       />
 
       {/* Layer 2: Background-Free Burn LED Blending Smoothly Behind Portrait & Aurora */}
-      <div className="hero-burn-mask pointer-events-none absolute inset-x-0 top-[22%] flex justify-center mix-blend-screen sm:top-[16%] lg:top-[12%]">
+      <div className="hero-burn-mask pointer-events-none absolute inset-x-0 top-[24%] flex justify-center mix-blend-screen sm:top-[18%] lg:top-[12%]">
         <div
-          className="aspect-video w-[92vw] max-w-[380px] transition-transform duration-200 will-change-transform sm:w-[84vw] sm:max-w-[660px] lg:w-[86vw] lg:max-w-[1040px]"
+          className="aspect-video w-full max-w-[540px] transition-transform duration-200 will-change-transform sm:w-[90vw] sm:max-w-[760px] lg:w-[88vw] lg:max-w-[1060px]"
           style={{
             transform:
               "translate3d(calc(var(--hx) * 32px), calc(var(--hy) * 20px), 0)",
@@ -310,8 +310,8 @@ export function HeroAuroraStage() {
             preload="auto"
             onCanPlay={() => setBurnReady(true)}
             className={cn(
-              "h-full w-full object-contain saturate-95 contrast-110 blur-[0.5px] transition-opacity duration-1000 ease-out",
-              burnReady ? "opacity-[0.36]" : "opacity-0"
+              "h-full w-full scale-125 object-contain saturate-95 contrast-110 blur-[0.5px] transition-opacity duration-1000 ease-out sm:scale-110 lg:scale-100",
+              burnReady ? "opacity-[0.38]" : "opacity-0"
             )}
           >
             <source src="/videos/ambient/led-burn-clean.webm" type="video/webm" />

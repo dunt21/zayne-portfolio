@@ -10,7 +10,7 @@ export function AboutPage() {
       {/* Clean 2-Column Editorial Bio + Rounded Portrait */}
       <section className="relative overflow-hidden py-16 sm:py-24">
         <div className="container relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left: Name, Disciplines, Bio + Unoccluded First Song LED Visual Accent */}
+          {/* Left: Name, Disciplines, Bio */}
           <div className="relative max-w-xl">
             <h1 className="inline-block bg-gradient-to-r from-[#ecfdf5] via-[#6ee7b7] to-[#10b981] bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
               Dir.Zayne
@@ -25,15 +25,6 @@ export function AboutPage() {
               beat-driven video editing, kinetic motion graphics, and sharp
               flyer design to turn raw concepts into high-impact stories.
             </p>
-
-            {/* Isolated First Song Shield & Swords — full crisp presence on desktop & centered on mobile */}
-            <div className="relative mx-auto mt-6 h-44 w-44 sm:h-52 sm:w-52 lg:mx-0 lg:h-56 lg:w-56">
-              <AmbientLedStage
-                src="/videos/ambient/led-first-clean.webm"
-                transparent
-                className="h-full w-full opacity-90 drop-shadow-[0_12px_30px_rgba(110,231,183,0.18)]"
-              />
-            </div>
           </div>
 
           {/* Right: Clean Rounded Portrait Card */}
@@ -72,13 +63,13 @@ export function AboutPage() {
           <AmbientLedStage
             src="/videos/ambient/led-last-clean.webm"
             transparent
-            className="mx-auto h-32 w-[290px] opacity-85 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] sm:h-40 sm:w-[360px]"
+            className="mx-auto aspect-video w-full max-w-[420px] opacity-85 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] sm:max-w-[480px]"
           />
         </div>
         <AmbientLedStage
           src="/videos/ambient/led-last-clean.webm"
           transparent
-          className="hidden opacity-80 drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] md:block md:absolute md:right-[3%] md:top-10 md:h-40 md:w-[380px] lg:right-[6%] lg:top-8 lg:h-48 lg:w-[460px]"
+          className="hidden opacity-85 drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] md:block md:absolute md:right-[3%] md:top-8 md:h-48 md:w-[440px] lg:right-[5%] lg:top-6 lg:h-56 lg:w-[540px]"
         />
         <div className="relative z-10">
           <ProcessSection />

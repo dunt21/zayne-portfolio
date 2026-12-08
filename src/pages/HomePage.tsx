@@ -258,16 +258,16 @@ export function HomePage() {
               src="/videos/ambient/led-second-clean.webm"
               fallbackSrc="/videos/ambient/led-second-loop.mp4"
               transparent
-              className="led-backdrop-mask mx-auto h-28 w-[84%] max-w-[360px] opacity-[0.48] mix-blend-screen"
-              videoClassName="blur-[0.4px] contrast-115"
+              className="led-backdrop-mask mx-auto aspect-video w-full max-w-[440px] opacity-[0.48] mix-blend-screen"
+              videoClassName="scale-115 blur-[0.4px] contrast-115"
             />
           </div>
           <AmbientLedStage
             src="/videos/ambient/led-second-clean.webm"
             fallbackSrc="/videos/ambient/led-second-loop.mp4"
             transparent
-            className="led-backdrop-mask hidden opacity-[0.44] mix-blend-screen md:block md:absolute md:right-[4%] md:top-10 md:h-40 md:w-[380px] lg:right-[6%] lg:top-8 lg:h-48 lg:w-[460px]"
-            videoClassName="blur-[0.4px] contrast-115"
+            className="led-backdrop-mask hidden opacity-[0.46] mix-blend-screen md:block md:absolute md:right-[3%] md:top-8 md:h-48 md:w-[440px] lg:right-[5%] lg:top-6 lg:h-56 lg:w-[540px]"
+            videoClassName="scale-110 blur-[0.4px] contrast-115"
           />
           <Suspense fallback={null}>
             <ProcessSection />

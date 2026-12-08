@@ -152,13 +152,13 @@ export function ContactPage() {
           </div>
 
           {/* Background-Free Blended Burn Visual beneath Contact Details */}
-          <div className="relative mt-6 h-32 w-[88%] max-w-[340px] sm:h-40 sm:max-w-[400px]">
+          <div className="relative mt-6 aspect-video w-full max-w-[460px] sm:max-w-[480px]">
             <AmbientLedStage
               src="/videos/ambient/led-burn-clean.webm"
               fallbackSrc="/videos/ambient/led-burn-loop.mp4"
               transparent
-              className="led-backdrop-mask h-full w-full opacity-50 mix-blend-screen"
-              videoClassName="blur-[0.4px] contrast-110"
+              className="led-backdrop-mask h-full w-full opacity-55 mix-blend-screen"
+              videoClassName="scale-115 blur-[0.4px] contrast-110"
             />
           </div>
         </div>
