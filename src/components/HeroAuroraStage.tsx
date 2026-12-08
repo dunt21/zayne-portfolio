@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 import { HERO_MEDIA } from "@/data/hero";
-import { cn } from "@/lib/utils";
 
 interface HeroSpark {
   x: number;
@@ -69,48 +68,11 @@ function drawShinyStar(
  * - Smooth fade-and-scale mount reveal
  * - Cursor-reactive parallax over the mirrored aurora circles (`hero-bg`)
  * - Animated rotating glowing eclipse rings & pulsing center light horizon
- * - Compact, responsively framed "Burn" LED visual centered behind portrait
  * - Minimal, petite shiny starlight particles reactive to cursor movement
  */
 export function HeroAuroraStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const burnRef = useRef<HTMLVideoElement>(null);
-  const [burnReady, setBurnReady] = useState(false);
-
-  // Viewport-gated Burn LED video playback in Hero
-  useEffect(() => {
-    const vid = burnRef.current;
-    const stage = stageRef.current;
-    if (!vid || !stage) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion) {
-      vid.pause();
-      return;
-    }
-
-    if (typeof IntersectionObserver === "undefined") {
-      void vid.play().catch(() => {});
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          void vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      },
-      { threshold: 0.05 }
-    );
-
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, []);
 
   // Sparse, refined shiny starlight particles reactive to Hero cursor
   useEffect(() => {
@@ -292,35 +254,7 @@ export function HeroAuroraStage() {
         }}
       />
 
-      {/* Layer 2: Background-Free Burn LED Blending Smoothly Behind Portrait & Aurora */}
-      <div className="hero-burn-mask pointer-events-none absolute inset-x-0 top-[24%] flex justify-center mix-blend-screen sm:top-[18%] lg:top-[12%]">
-        <div
-          className="aspect-video w-full max-w-[540px] transition-transform duration-200 will-change-transform sm:w-[90vw] sm:max-w-[760px] lg:w-[88vw] lg:max-w-[1060px]"
-          style={{
-            transform:
-              "translate3d(calc(var(--hx) * 32px), calc(var(--hy) * 20px), 0)",
-          }}
-        >
-          <video
-            ref={burnRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            onCanPlay={() => setBurnReady(true)}
-            className={cn(
-              "h-full w-full scale-125 object-contain saturate-95 contrast-110 blur-[0.5px] transition-opacity duration-1000 ease-out sm:scale-110 lg:scale-100",
-              burnReady ? "opacity-[0.38]" : "opacity-0"
-            )}
-          >
-            <source src="/videos/ambient/led-burn-clean.webm" type="video/webm" />
-            <source src="/videos/ambient/led-burn-loop.mp4" type="video/mp4" />
-          </video>
-        </div>
-      </div>
-
-      {/* Layer 3: Animated Moving Aurora Eclipse Circles Aligned Over Backdrop */}
+      {/* Layer 2: Animated Moving Aurora Eclipse Circles Aligned Over Backdrop */}
       <div
         className="absolute inset-0 flex items-center justify-center transition-transform duration-150 will-change-transform"
         style={{

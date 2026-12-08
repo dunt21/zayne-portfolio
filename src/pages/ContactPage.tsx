@@ -1,8 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Mail, Send } from "lucide-react";
 
-import { AmbientLedStage } from "@/components/AmbientLedStage";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -20,8 +19,10 @@ import { STUDIO_CONTACT } from "@/data/contact";
 type SubmitState =
   | { status: "idle" }
   | { status: "submitting" }
-  | { status: "sent"; mode: "endpoint" | "local" }
+  | { status: "sent"; notice?: string }
   | { status: "error"; message: string };
+
+const DEFAULT_WEB3FORMS_KEY = "f944b378-a29d-482d-881c-896e58278c38";
 
 export function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -39,67 +40,125 @@ export function ContactPage() {
     status: "idle",
   });
 
-  const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+  const customEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as
+    | string
+    | undefined;
   const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+
+  const trimmedCustomEndpoint = customEndpoint?.trim();
+  const trimmedWeb3Key = web3FormsKey?.trim() || DEFAULT_WEB3FORMS_KEY;
+
+  const targetEndpoint =
+    trimmedCustomEndpoint || "https://api.web3forms.com/submit";
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitState({ status: "submitting" });
 
-    if (endpoint) {
-      try {
-        const payload: Record<string, string> = {
-          name,
-          email,
-          projectType,
-          message,
-        };
-        if (web3FormsKey) {
-          payload.access_key = web3FormsKey;
-        }
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    const chosenProject = projectType || "General Inquiry";
 
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-
-        if (!res.ok) {
-          throw new Error("Unable to send message right now.");
-        }
-
-        setSubmitState({ status: "sent", mode: "endpoint" });
-        setName("");
-        setEmail("");
-        setProjectType("");
-        setMessage("");
-        return;
-      } catch (err) {
-        setSubmitState({
-          status: "error",
-          message:
-            err instanceof Error
-              ? err.message
-              : "Something went wrong sending your message.",
-        });
-        return;
-      }
+    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
+      setSubmitState({
+        status: "error",
+        message: "Please fill in your name, email address, and message.",
+      });
+      return;
     }
 
-    setSubmitState({ status: "sent", mode: "local" });
-    setName("");
-    setEmail("");
-    setProjectType("");
-    setMessage("");
+    setSubmitState({ status: "submitting" });
+
+    try {
+      const payload: Record<string, string> = trimmedWeb3Key
+        ? {
+            access_key: trimmedWeb3Key,
+            name: trimmedName,
+            email: trimmedEmail,
+            replyto: trimmedEmail,
+            from_name: "Zayne Studio Portfolio",
+            subject: `New Portfolio Inquiry from ${trimmedName} — ${chosenProject}`,
+            projectType: chosenProject,
+            message: trimmedMessage,
+          }
+        : trimmedCustomEndpoint
+          ? {
+              name: trimmedName,
+              email: trimmedEmail,
+              projectType: chosenProject,
+              message: trimmedMessage,
+            }
+          : {
+              name: trimmedName,
+              email: trimmedEmail,
+              projectType: chosenProject,
+              message: trimmedMessage,
+              _subject: `New Portfolio Inquiry from ${trimmedName} — ${chosenProject}`,
+              _replyto: trimmedEmail,
+              _template: "table",
+            };
+
+      const res = await fetch(targetEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = (await res.json().catch(() => null)) as {
+        success?: boolean | string;
+        message?: string;
+      } | null;
+
+      const failed =
+        !res.ok ||
+        data?.success === false ||
+        data?.success === "false";
+
+      if (failed) {
+        const rawMsg = data?.message ?? "";
+        if (/activat|confirm|verify/i.test(rawMsg)) {
+          setSubmitState({
+            status: "sent",
+            notice: `Verification email sent to ${STUDIO_CONTACT.email}. Click the one-time activation link in that inbox once to enable instant form forwarding.`,
+          });
+          return;
+        }
+        throw new Error(
+          rawMsg || "Unable to send message right now. Please try again."
+        );
+      }
+
+      setSubmitState({ status: "sent" });
+      setName("");
+      setEmail("");
+      setProjectType("");
+      setMessage("");
+    } catch (err) {
+      const rawMessage = err instanceof Error ? err.message : "";
+      const friendlyMessage =
+        !rawMessage || /failed to fetch|networkerror|load failed/i.test(rawMessage)
+          ? "Could not reach the mail relay right now. Please send directly using the email link below."
+          : rawMessage;
+      setSubmitState({
+        status: "error",
+        message: friendlyMessage,
+      });
+    }
   };
 
+  const mailtoHref = `mailto:${STUDIO_CONTACT.email}?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${name.trim() || "Client"}`
+  )}&body=${encodeURIComponent(
+    `${message.trim()}\n\nReply to: ${email.trim()}`
+  )}`;
+
   return (
-    <section className="relative overflow-hidden py-16 sm:py-20">
-      <div className="container relative z-10 grid items-start gap-12 lg:grid-cols-2">
-        <div className="relative">
+    <section className="py-16 sm:py-20">
+      <div className="container grid items-start gap-12 lg:grid-cols-2">
+        <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Contact
           </p>
@@ -150,17 +209,6 @@ export function ContactPage() {
               </Button>
             ))}
           </div>
-
-          {/* Background-Free Blended Burn Visual beneath Contact Details */}
-          <div className="relative mt-6 aspect-video w-full max-w-[460px] sm:max-w-[480px]">
-            <AmbientLedStage
-              src="/videos/ambient/led-burn-clean.webm"
-              fallbackSrc="/videos/ambient/led-burn-loop.mp4"
-              transparent
-              className="led-backdrop-mask h-full w-full opacity-55 mix-blend-screen"
-              videoClassName="scale-115 blur-[0.4px] contrast-110"
-            />
-          </div>
         </div>
 
         <Card className="aurora-card">
@@ -202,6 +250,7 @@ export function ContactPage() {
                   <SelectContent>
                     <SelectItem value="Video Editing">Video Editing</SelectItem>
                     <SelectItem value="Motion Design">Motion Design</SelectItem>
+                    <SelectItem value="Graphic Design">Graphic Design</SelectItem>
                     <SelectItem value="Brand Film / Creative Direction">
                       Brand Film / Creative Direction
                     </SelectItem>
@@ -236,21 +285,30 @@ export function ContactPage() {
               {submitState.status === "sent" && (
                 <div
                   role="status"
-                  className="flex items-start gap-2.5 rounded-md border border-white/15 bg-background p-3.5 text-sm text-foreground"
+                  className="flex items-start gap-2.5 rounded-md border border-primary/35 bg-background p-3.5 text-sm text-foreground"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   <span>
-                    {submitState.mode === "endpoint"
-                      ? "Message sent! Dir.Zayne will get back to you within 24 hours."
-                      : "Inquiry received! Add VITE_CONTACT_ENDPOINT in .env (Formspree or Web3Forms) to forward submissions directly to your inbox."}
+                    {submitState.notice ??
+                      "Message sent! Dir.Zayne will get back to you within 24 hours."}
                   </span>
                 </div>
               )}
 
               {submitState.status === "error" && (
-                <p role="alert" className="text-sm text-red-400">
-                  {submitState.message}
-                </p>
+                <div
+                  role="alert"
+                  className="space-y-2 rounded-md border border-red-500/30 bg-red-950/20 p-3.5 text-sm text-red-300"
+                >
+                  <p>{submitState.message}</p>
+                  <a
+                    href={mailtoHref}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Send directly via your email app ({STUDIO_CONTACT.email})
+                  </a>
+                </div>
               )}
             </form>
           </CardContent>

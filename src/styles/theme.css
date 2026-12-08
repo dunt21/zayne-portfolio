@@ -352,31 +352,6 @@
     );
   }
 
-  /* Feathered mask blending the Burn LED visual cleanly behind the Hero stage */
-  .hero-burn-mask {
-    mask-image:
-      linear-gradient(
-        to bottom,
-        rgba(0, 0, 0, 0.25) 0%,
-        black 32%,
-        black 68%,
-        transparent 100%
-      ),
-      radial-gradient(
-        ellipse 74% 68% at 50% 52%,
-        black 25%,
-        rgba(0, 0, 0, 0.7) 58%,
-        transparent 88%
-      );
-    mask-composite: intersect;
-    -webkit-mask-image: radial-gradient(
-      ellipse 74% 68% at 50% 52%,
-      black 25%,
-      rgba(0, 0, 0, 0.72) 56%,
-      transparent 88%
-    );
-  }
-
   /* Radiant glow around the Orbit Services center orb */
   .orbit-core-bloom {
     background: radial-gradient(
