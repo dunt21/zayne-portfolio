@@ -525,54 +525,103 @@ export function ServicesSection() {
           </div>
         </div>
 
-        {/* Mobile Orbital Showcase (Clean Centered Core + Tap-Ready Particle Spheres) */}
-        <div className="mt-10 space-y-8 md:hidden">
-          <div className="relative mx-auto flex h-56 w-56 items-center justify-center">
-            <div
+        {/* Mobile Orbital Showcase (Genuine Compact Orbit + Tap-Ready Quick Pills) */}
+        <div className="mt-8 space-y-6 md:hidden">
+          <div className="relative mx-auto flex h-[310px] w-[310px] items-center justify-center overflow-visible">
+            {/* Compact Orbital SVG Tracks */}
+            <svg
+              viewBox="0 0 310 310"
               aria-hidden="true"
-              className="orbit-core-bloom pointer-events-none absolute -inset-8 rounded-full"
-            />
-            <div
-              aria-hidden="true"
-              className="orbit-spin-slow pointer-events-none absolute -inset-6 rounded-full border border-dashed border-primary/35"
-            />
-            <Link
-              to="/work"
-              aria-label="Explore Zayne Studio Portfolio"
-              className="relative flex h-44 w-44 items-center justify-center overflow-hidden rounded-full border border-primary/45 bg-[#050706] shadow-[0_0_55px_rgba(110,231,183,0.25)]"
+              className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+              fill="none"
             >
-              <video
-                src="/videos/ambient/orbit-interface-core.mp4"
-                poster="/images/projects/showreel-2025-poster.webp"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="h-full w-full scale-[1.06] object-cover"
+              <g transform="translate(155 155) rotate(-10)">
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="122"
+                  ry="112"
+                  stroke="#6ee7b7"
+                  strokeWidth="1"
+                  strokeDasharray="6 8"
+                  opacity="0.38"
+                />
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="88"
+                  ry="80"
+                  stroke="#ecfdf5"
+                  strokeWidth="0.8"
+                  opacity="0.24"
+                />
+              </g>
+            </svg>
+
+            {/* Mobile Glowing Core */}
+            <div className="relative z-20 flex items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="orbit-core-bloom pointer-events-none absolute -inset-6 rounded-full"
               />
-            </Link>
+              <Link
+                to="/work"
+                aria-label="Explore Zayne Studio Portfolio"
+                className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-primary/50 bg-[#050706] shadow-[0_0_45px_rgba(110,231,183,0.28)]"
+              >
+                <video
+                  src="/videos/ambient/orbit-interface-core.mp4"
+                  poster="/images/projects/showreel-2025-poster.webp"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full scale-[1.06] object-cover"
+                />
+              </Link>
+            </div>
+
+            {/* 6 Particle Spheres Arranged Around the Mobile Orbit */}
+            <div className="orbit-spin-slow pointer-events-none absolute inset-0">
+              {SERVICES.map((service, idx) => {
+                const angle = (idx / SERVICES.length) * Math.PI * 2 - Math.PI / 2;
+                const x = Math.cos(angle) * 116;
+                const y = Math.sin(angle) * 116;
+                return (
+                  <div
+                    key={service.id}
+                    style={{
+                      transform: `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`,
+                    }}
+                    className="pointer-events-none absolute left-1/2 top-1/2 z-30"
+                  >
+                    <Link
+                      to={service.workPath}
+                      aria-label={`${service.title} — View related work`}
+                      className="orbit-spin-reverse pointer-events-auto block rounded-full"
+                    >
+                      <ParticleSphere
+                        variant={service.sphereVariant}
+                        size={56}
+                        className="block"
+                      />
+                    </Link>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {SERVICES.map((service) => (
               <Link
                 key={service.id}
                 to={service.workPath}
-                className="aurora-card-interactive flex flex-col items-center rounded-2xl p-4 text-center"
+                className="flex items-center justify-between gap-2 rounded-full border border-white/10 bg-card/55 px-3.5 py-2 text-xs font-medium text-foreground backdrop-blur-sm transition-colors hover:border-primary/45 hover:text-primary"
               >
-                <span className="mb-1 inline-flex items-center gap-1 text-xs font-semibold text-primary">
-                  {service.title}
-                  <ArrowUpRight className="h-3 w-3" />
-                </span>
-                <ParticleSphere
-                  variant={service.sphereVariant}
-                  size={88}
-                  className="my-1"
-                />
-                <span className="text-[11px] text-muted-foreground">
-                  {service.shortLabel}
-                </span>
+                <span className="truncate">{service.title}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-primary" />
               </Link>
             ))}
           </div>

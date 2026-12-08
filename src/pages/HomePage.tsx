@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 
+import { AmbientLedStage } from "@/components/AmbientLedStage";
 import { DeferredSection } from "@/components/DeferredSection";
 import { HeroAuroraStage } from "@/components/HeroAuroraStage";
 import { ServicesSection } from "@/components/ServicesSection";
@@ -249,11 +250,29 @@ export function HomePage() {
 
       <div className="aurora-divider" />
 
-      {/* Staggered Zig-Zag Process (deferred until near viewport) */}
+      {/* Staggered Zig-Zag Process with Background-Free Blended Crusadez Visual */}
       <DeferredSection minHeight={640}>
-        <Suspense fallback={null}>
-          <ProcessSection />
-        </Suspense>
+        <div className="relative overflow-hidden">
+          <div className="container pt-6 md:hidden">
+            <AmbientLedStage
+              src="/videos/ambient/led-second-clean.webm"
+              fallbackSrc="/videos/ambient/led-second-loop.mp4"
+              transparent
+              className="led-backdrop-mask mx-auto h-28 w-[84%] max-w-[360px] opacity-[0.48] mix-blend-screen"
+              videoClassName="blur-[0.4px] contrast-115"
+            />
+          </div>
+          <AmbientLedStage
+            src="/videos/ambient/led-second-clean.webm"
+            fallbackSrc="/videos/ambient/led-second-loop.mp4"
+            transparent
+            className="led-backdrop-mask hidden opacity-[0.44] mix-blend-screen md:block md:absolute md:right-[4%] md:top-10 md:h-40 md:w-[380px] lg:right-[6%] lg:top-8 lg:h-48 lg:w-[460px]"
+            videoClassName="blur-[0.4px] contrast-115"
+          />
+          <Suspense fallback={null}>
+            <ProcessSection />
+          </Suspense>
+        </div>
       </DeferredSection>
 
       <div className="aurora-divider" />

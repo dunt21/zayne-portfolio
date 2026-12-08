@@ -15,8 +15,8 @@ interface HeroSpark {
 }
 
 /**
- * Draw a shiny luminous starlight mote with a soft outer aura, crisp
- * specular core, and delicate 4-point sparkle rays on peak twinkle.
+ * Draw a refined, petite glowing starlight mote with a clean radial aura
+ * and subtle specular glint.
  */
 function drawShinyStar(
   ctx: CanvasRenderingContext2D,
@@ -27,20 +27,17 @@ function drawShinyStar(
   warm: boolean,
   flareStrength: number
 ) {
-  const glowR = radius * 3.4;
+  const glowR = radius * 2.5;
   const grad = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-  grad.addColorStop(0, `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`);
   grad.addColorStop(
-    0.3,
-    warm
-      ? `rgba(253, 186, 116, ${(alpha * 0.72).toFixed(3)})`
-      : `rgba(110, 231, 183, ${(alpha * 0.78).toFixed(3)})`
+    0,
+    `rgba(255, 255, 255, ${Math.min(1, alpha * 1.1).toFixed(3)})`
   );
   grad.addColorStop(
-    0.65,
+    0.32,
     warm
-      ? `rgba(251, 146, 60, ${(alpha * 0.22).toFixed(3)})`
-      : `rgba(16, 185, 129, ${(alpha * 0.24).toFixed(3)})`
+      ? `rgba(253, 186, 116, ${(alpha * 0.65).toFixed(3)})`
+      : `rgba(110, 231, 183, ${(alpha * 0.72).toFixed(3)})`
   );
   grad.addColorStop(1, "rgba(5, 7, 6, 0)");
 
@@ -49,17 +46,15 @@ function drawShinyStar(
   ctx.arc(x, y, glowR, 0, Math.PI * 2);
   ctx.fill();
 
-  // Sharp specular gleam center
-  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.2).toFixed(3)})`;
+  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`;
   ctx.beginPath();
-  ctx.arc(x, y, Math.max(0.9, radius * 0.48), 0, Math.PI * 2);
+  ctx.arc(x, y, Math.max(0.75, radius * 0.42), 0, Math.PI * 2);
   ctx.fill();
 
-  // 4-point star glint rays
-  if (flareStrength > 0.35) {
-    const arm = radius * (2.6 + flareStrength * 2.2);
-    ctx.strokeStyle = `rgba(236, 253, 245, ${(alpha * flareStrength * 0.65).toFixed(3)})`;
-    ctx.lineWidth = 0.85;
+  if (flareStrength > 0.45) {
+    const arm = radius * (1.8 + flareStrength * 1.4);
+    ctx.strokeStyle = `rgba(236, 253, 245, ${(alpha * flareStrength * 0.55).toFixed(3)})`;
+    ctx.lineWidth = 0.7;
     ctx.beginPath();
     ctx.moveTo(x - arm, y);
     ctx.lineTo(x + arm, y);
@@ -74,8 +69,8 @@ function drawShinyStar(
  * - Smooth fade-and-scale mount reveal
  * - Cursor-reactive parallax over the mirrored aurora circles (`hero-bg`)
  * - Animated rotating glowing eclipse rings & pulsing center light horizon
- * - Embedded "Burn" LED stage visual (`led-burn-loop.mp4`) fading in smoothly
- * - Sparse shiny rising starlight particles reactive to cursor movement
+ * - Compact, responsively framed "Burn" LED visual centered behind portrait
+ * - Minimal, petite shiny starlight particles reactive to cursor movement
  */
 export function HeroAuroraStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -117,7 +112,7 @@ export function HeroAuroraStage() {
     return () => observer.disconnect();
   }, []);
 
-  // Sparse shiny starlight particles reactive to Hero cursor
+  // Sparse, refined shiny starlight particles reactive to Hero cursor
   useEffect(() => {
     const stage = stageRef.current;
     const canvas = canvasRef.current;
@@ -146,15 +141,15 @@ export function HeroAuroraStage() {
     const sparks: HeroSpark[] = [];
     const initSparks = () => {
       sparks.length = 0;
-      const count = w < 768 ? 10 : 18;
+      const count = w < 768 ? 6 : 10;
       for (let i = 0; i < count; i += 1) {
         sparks.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.4,
-          vy: -(0.32 + Math.random() * 0.72),
-          size: 1.8 + Math.random() * 1.9,
-          alpha: 0.42 + Math.random() * 0.42,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -(0.28 + Math.random() * 0.55),
+          size: 1.0 + Math.random() * 0.95,
+          alpha: 0.4 + Math.random() * 0.4,
           phase: Math.random() * Math.PI * 2,
           warm: i % 3 === 0,
         });
@@ -219,11 +214,11 @@ export function HeroAuroraStage() {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
-      const radius = w < 768 ? 140 : 250;
+      const radius = w < 768 ? 130 : 220;
 
       for (let i = 0; i < sparks.length; i += 1) {
         const s = sparks[i];
-        s.x += s.vx + Math.sin(time * 1.25 + s.phase) * 0.34;
+        s.x += s.vx + Math.sin(time * 1.2 + s.phase) * 0.28;
         s.y += s.vy;
 
         let boost = 0;
@@ -233,29 +228,29 @@ export function HeroAuroraStage() {
           const dist = Math.hypot(dx, dy);
           if (dist < radius && dist > 1) {
             const strength = 1 - dist / radius;
-            boost = strength * 0.45;
-            s.x += velX * strength * 0.48 + (dx / dist) * strength * 1.35;
-            s.y += velY * strength * 0.42 + (dy / dist) * strength * 1.05;
+            boost = strength * 0.4;
+            s.x += velX * strength * 0.45 + (dx / dist) * strength * 1.2;
+            s.y += velY * strength * 0.4 + (dy / dist) * strength * 0.95;
           }
         }
 
-        if (s.y < -16) {
-          s.y = h + 16;
+        if (s.y < -14) {
+          s.y = h + 14;
           s.x = Math.random() * w;
         }
-        if (s.x < -16) s.x = w + 16;
-        if (s.x > w + 16) s.x = -16;
+        if (s.x < -14) s.x = w + 14;
+        if (s.x > w + 14) s.x = -14;
 
-        const twinkle = 0.55 + 0.45 * Math.sin(time * 2.4 + s.phase);
-        const alpha = Math.min(0.95, s.alpha * (0.7 + twinkle * 0.35) + boost);
+        const twinkle = 0.5 + 0.5 * Math.sin(time * 2.2 + s.phase);
+        const alpha = Math.min(0.92, s.alpha * (0.72 + twinkle * 0.28) + boost);
         drawShinyStar(
           ctx,
           s.x,
           s.y,
-          s.size + boost * 1.2,
+          s.size + boost * 0.7,
           alpha,
           s.warm,
-          Math.max(twinkle, boost * 1.5)
+          Math.max(twinkle, boost * 1.2)
         );
       }
 
@@ -297,28 +292,32 @@ export function HeroAuroraStage() {
         }}
       />
 
-      {/* Layer 2: Burn LED Visual Fading In Smoothly Behind Portrait & Aurora Horizon */}
-      <div
-        className="hero-burn-mask absolute inset-0 mix-blend-screen transition-transform duration-200 will-change-transform"
-        style={{
-          transform:
-            "translate3d(calc(var(--hx) * 42px), calc(var(--hy) * 24px), 0) scale(1.12)",
-        }}
-      >
-        <video
-          ref={burnRef}
-          src="/videos/ambient/led-burn-loop.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          onCanPlay={() => setBurnReady(true)}
-          className={cn(
-            "h-full w-full object-cover object-center saturate-110 contrast-115 transition-opacity duration-1000 ease-out",
-            burnReady ? "opacity-[0.38]" : "opacity-0"
-          )}
-        />
+      {/* Layer 2: Background-Free Burn LED Blending Smoothly Behind Portrait & Aurora */}
+      <div className="hero-burn-mask pointer-events-none absolute inset-x-0 top-[22%] flex justify-center mix-blend-screen sm:top-[16%] lg:top-[12%]">
+        <div
+          className="aspect-video w-[92vw] max-w-[380px] transition-transform duration-200 will-change-transform sm:w-[84vw] sm:max-w-[660px] lg:w-[86vw] lg:max-w-[1040px]"
+          style={{
+            transform:
+              "translate3d(calc(var(--hx) * 32px), calc(var(--hy) * 20px), 0)",
+          }}
+        >
+          <video
+            ref={burnRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            onCanPlay={() => setBurnReady(true)}
+            className={cn(
+              "h-full w-full object-contain saturate-95 contrast-110 blur-[0.5px] transition-opacity duration-1000 ease-out",
+              burnReady ? "opacity-[0.36]" : "opacity-0"
+            )}
+          >
+            <source src="/videos/ambient/led-burn-clean.webm" type="video/webm" />
+            <source src="/videos/ambient/led-burn-loop.mp4" type="video/mp4" />
+          </video>
+        </div>
       </div>
 
       {/* Layer 3: Animated Moving Aurora Eclipse Circles Aligned Over Backdrop */}
@@ -456,7 +455,7 @@ export function HeroAuroraStage() {
         </svg>
       </div>
 
-      {/* Layer 4: Shiny Rising Starlight Sparks */}
+      {/* Layer 4: Petite Shiny Starlight Sparks */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
       {/* Vignette Readability Overlay */}

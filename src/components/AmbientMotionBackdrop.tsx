@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { useLocation } from "react-router-dom";
 
 interface FieldMote {
   x: number;
@@ -21,23 +20,17 @@ function drawShinyStar(
   warm: boolean,
   flareStrength: number
 ) {
-  const glowR = radius * 3.6;
+  const glowR = radius * 2.4;
   const grad = ctx.createRadialGradient(x, y, 0, x, y, glowR);
   grad.addColorStop(
     0,
-    `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`
+    `rgba(255, 255, 255, ${Math.min(1, alpha * 1.1).toFixed(3)})`
   );
   grad.addColorStop(
-    0.28,
+    0.3,
     warm
-      ? `rgba(253, 186, 116, ${(alpha * 0.72).toFixed(3)})`
-      : `rgba(110, 231, 183, ${(alpha * 0.78).toFixed(3)})`
-  );
-  grad.addColorStop(
-    0.65,
-    warm
-      ? `rgba(251, 146, 60, ${(alpha * 0.22).toFixed(3)})`
-      : `rgba(16, 185, 129, ${(alpha * 0.24).toFixed(3)})`
+      ? `rgba(253, 186, 116, ${(alpha * 0.64).toFixed(3)})`
+      : `rgba(110, 231, 183, ${(alpha * 0.72).toFixed(3)})`
   );
   grad.addColorStop(1, "rgba(5, 7, 6, 0)");
 
@@ -46,16 +39,15 @@ function drawShinyStar(
   ctx.arc(x, y, glowR, 0, Math.PI * 2);
   ctx.fill();
 
-  // Sharp specular gleam center
-  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.25).toFixed(3)})`;
+  ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha * 1.15).toFixed(3)})`;
   ctx.beginPath();
-  ctx.arc(x, y, Math.max(0.95, radius * 0.48), 0, Math.PI * 2);
+  ctx.arc(x, y, Math.max(0.75, radius * 0.42), 0, Math.PI * 2);
   ctx.fill();
 
-  if (flareStrength > 0.3) {
-    const arm = radius * (2.6 + flareStrength * 2.4);
-    ctx.strokeStyle = `rgba(236, 253, 245, ${(alpha * flareStrength * 0.68).toFixed(3)})`;
-    ctx.lineWidth = 0.85;
+  if (flareStrength > 0.45) {
+    const arm = radius * (1.8 + flareStrength * 1.4);
+    ctx.strokeStyle = `rgba(236, 253, 245, ${(alpha * flareStrength * 0.52).toFixed(3)})`;
+    ctx.lineWidth = 0.7;
     ctx.beginPath();
     ctx.moveTo(x - arm, y);
     ctx.lineTo(x + arm, y);
@@ -67,23 +59,15 @@ function drawShinyStar(
 
 /**
  * Full-page ambient visual layer:
- * - Fewer, gleaming starlight particles with soft radial halos & cursor wake
- * - Drifting emerald ambient orbs with smooth cursor parallax
- * - Home-only ("/") Burn & Second Song ("Crusadez") LED loops;
- *   other routes showcase their own unoccluded LED visuals cleanly per page.
+ * - Petite, fewer gleaming starlight particles with smooth cursor wake
+ * - Drifting emerald ambient orbs with responsive cursor parallax
+ * (Section-specific LED visuals live directly inside their page sections so they
+ *  never get clipped or hidden behind cards across mobile, tablet, or desktop.)
  */
 export function AmbientMotionBackdrop() {
-  const { pathname } = useLocation();
-  const isHome = pathname === "/";
-
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const burnWrapRef = useRef<HTMLDivElement>(null);
-  const secondWrapRef = useRef<HTMLDivElement>(null);
-  const burnVideoRef = useRef<HTMLVideoElement>(null);
-  const secondVideoRef = useRef<HTMLVideoElement>(null);
 
-  // Cursor-driven spotlight, orb parallax, and shiny starlight canvas
   useEffect(() => {
     const root = rootRef.current;
     const canvas = canvasRef.current;
@@ -111,15 +95,15 @@ export function AmbientMotionBackdrop() {
     const motes: FieldMote[] = [];
     const initMotes = () => {
       motes.length = 0;
-      const count = vw < 768 ? 12 : 24;
+      const count = vw < 768 ? 7 : 12;
       for (let i = 0; i < count; i += 1) {
         motes.push({
           x: Math.random() * vw,
           y: Math.random() * vh,
-          vx: (Math.random() - 0.5) * 0.62,
-          vy: (Math.random() - 0.5) * 0.58 - 0.1,
-          radius: 1.7 + Math.random() * 2.1,
-          alpha: 0.38 + Math.random() * 0.42,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.5 - 0.08,
+          radius: 1.0 + Math.random() * 0.9,
+          alpha: 0.36 + Math.random() * 0.38,
           phase: Math.random() * Math.PI * 2,
           warm: i % 4 === 0,
         });
@@ -190,12 +174,12 @@ export function AmbientMotionBackdrop() {
       ctx.save();
       ctx.globalCompositeOperation = "lighter";
 
-      const influenceRadius = vw < 768 ? 170 : 290;
+      const influenceRadius = vw < 768 ? 150 : 250;
 
       for (let i = 0; i < motes.length; i += 1) {
         const m = motes[i];
-        m.x += m.vx + Math.sin(time * 0.85 + m.phase) * 0.34;
-        m.y += m.vy + Math.cos(time * 0.78 + m.phase) * 0.3;
+        m.x += m.vx + Math.sin(time * 0.85 + m.phase) * 0.3;
+        m.y += m.vy + Math.cos(time * 0.78 + m.phase) * 0.26;
 
         let boost = 0;
         if (finePointer) {
@@ -204,14 +188,14 @@ export function AmbientMotionBackdrop() {
           const dist = Math.hypot(dx, dy);
           if (dist < influenceRadius && dist > 1) {
             const strength = 1 - dist / influenceRadius;
-            boost = strength * 0.5;
-            m.x += velX * strength * 0.52 + (dx / dist) * strength * 1.35;
-            m.y += velY * strength * 0.52 + (dy / dist) * strength * 1.35;
+            boost = strength * 0.42;
+            m.x += velX * strength * 0.48 + (dx / dist) * strength * 1.25;
+            m.y += velY * strength * 0.48 + (dy / dist) * strength * 1.25;
 
             ctx.strokeStyle = m.warm
-              ? `rgba(253, 186, 116, ${(strength * 0.16).toFixed(3)})`
-              : `rgba(110, 231, 183, ${(strength * 0.18).toFixed(3)})`;
-            ctx.lineWidth = 0.85;
+              ? `rgba(253, 186, 116, ${(strength * 0.14).toFixed(3)})`
+              : `rgba(110, 231, 183, ${(strength * 0.16).toFixed(3)})`;
+            ctx.lineWidth = 0.75;
             ctx.beginPath();
             ctx.moveTo(m.x, m.y);
             ctx.lineTo(smoothX, smoothY);
@@ -219,21 +203,21 @@ export function AmbientMotionBackdrop() {
           }
         }
 
-        if (m.x < -18) m.x = vw + 18;
-        if (m.x > vw + 18) m.x = -18;
-        if (m.y < -18) m.y = vh + 18;
-        if (m.y > vh + 18) m.y = -18;
+        if (m.x < -16) m.x = vw + 16;
+        if (m.x > vw + 16) m.x = -16;
+        if (m.y < -16) m.y = vh + 16;
+        if (m.y > vh + 16) m.y = -16;
 
-        const twinkle = 0.5 + 0.5 * Math.sin(time * 2.2 + m.phase);
-        const alpha = Math.min(0.95, m.alpha * (0.72 + twinkle * 0.32) + boost);
+        const twinkle = 0.5 + 0.5 * Math.sin(time * 2.1 + m.phase);
+        const alpha = Math.min(0.92, m.alpha * (0.72 + twinkle * 0.28) + boost);
         drawShinyStar(
           ctx,
           m.x,
           m.y,
-          m.radius + boost * 1.25,
+          m.radius + boost * 0.75,
           alpha,
           m.warm,
-          Math.max(twinkle, boost * 1.4)
+          Math.max(twinkle, boost * 1.2)
         );
       }
 
@@ -250,41 +234,6 @@ export function AmbientMotionBackdrop() {
       }
     };
   }, []);
-
-  // Viewport-gated playback for the Landing page Burn & Second Song LED backdrops
-  useEffect(() => {
-    if (!isHome) return;
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (reducedMotion || typeof IntersectionObserver === "undefined") return;
-
-    const pairs = [
-      { wrap: burnWrapRef.current, video: burnVideoRef.current },
-      { wrap: secondWrapRef.current, video: secondVideoRef.current },
-    ];
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          const match = pairs.find((p) => p.wrap === entry.target);
-          if (!match?.video) continue;
-          if (entry.isIntersecting) {
-            void match.video.play().catch(() => {});
-          } else {
-            match.video.pause();
-          }
-        }
-      },
-      { rootMargin: "220px 0px", threshold: 0.02 }
-    );
-
-    for (const pair of pairs) {
-      if (pair.wrap) observer.observe(pair.wrap);
-    }
-
-    return () => observer.disconnect();
-  }, [isHome]);
 
   return (
     <div
@@ -305,87 +254,41 @@ export function AmbientMotionBackdrop() {
         className="fixed inset-0 z-0 transition-opacity duration-300"
         style={{
           background:
-            "radial-gradient(760px circle at var(--cursor-px) var(--cursor-py), hsl(var(--primary) / 0.16), transparent 64%)",
+            "radial-gradient(720px circle at var(--cursor-px) var(--cursor-py), hsl(var(--primary) / 0.14), transparent 64%)",
         }}
       />
 
-      {/* Full-Viewport Shiny Starlight Field */}
+      {/* Full-Viewport Petite Shiny Starlight Field */}
       <canvas ref={canvasRef} className="fixed inset-0 z-0 h-full w-full" />
 
       {/* Cursor-Reactive Drifting Ambient Orbs */}
       <div
-        className="absolute -left-24 top-[24%] h-96 w-96 transition-transform duration-150 will-change-transform"
+        className="absolute -left-24 top-[22%] h-80 w-80 transition-transform duration-150 will-change-transform sm:h-96 sm:w-96"
         style={{
           transform:
-            "translate3d(calc(var(--tilt-x) * 68px), calc(var(--tilt-y) * 44px), 0)",
+            "translate3d(calc(var(--tilt-x) * 64px), calc(var(--tilt-y) * 42px), 0)",
         }}
       >
         <div className="ambient-orb animate-ambient-drift h-full w-full rounded-full" />
       </div>
       <div
-        className="absolute -right-24 top-[52%] h-[28rem] w-[28rem] transition-transform duration-150 will-change-transform"
+        className="absolute -right-24 top-[54%] h-96 w-96 transition-transform duration-150 will-change-transform sm:h-[28rem] sm:w-[28rem]"
         style={{
           transform:
-            "translate3d(calc(var(--tilt-x) * -76px), calc(var(--tilt-y) * -48px), 0)",
+            "translate3d(calc(var(--tilt-x) * -72px), calc(var(--tilt-y) * -44px), 0)",
         }}
       >
         <div className="ambient-orb ambient-orb-alt animate-ambient-drift-reverse h-full w-full rounded-full" />
       </div>
       <div
-        className="absolute left-[12%] top-[78%] h-80 w-80 transition-transform duration-150 will-change-transform"
+        className="absolute left-[10%] top-[80%] h-72 w-72 transition-transform duration-150 will-change-transform sm:h-80 sm:w-80"
         style={{
           transform:
-            "translate3d(calc(var(--tilt-x) * 58px), calc(var(--tilt-y) * -36px), 0)",
+            "translate3d(calc(var(--tilt-x) * 54px), calc(var(--tilt-y) * -32px), 0)",
         }}
       >
         <div className="ambient-orb animate-ambient-drift h-full w-full rounded-full" />
       </div>
-
-      {/* Landing Page Only: "Burn" & "Second Song (Crusadez)" LED Backdrops */}
-      {isHome && (
-        <>
-          <div
-            ref={burnWrapRef}
-            className="led-backdrop-mask absolute -right-12 top-[30%] h-[360px] w-[600px] opacity-[0.34] mix-blend-screen transition-transform duration-200 will-change-transform sm:h-[420px] sm:w-[740px] lg:right-[2%] lg:h-[480px] lg:w-[860px]"
-            style={{
-              transform:
-                "translate3d(calc(var(--tilt-x) * -58px), calc(var(--tilt-y) * 38px), 0)",
-            }}
-          >
-            <video
-              ref={burnVideoRef}
-              src="/videos/ambient/led-burn-loop.mp4"
-              poster="/images/projects/led-stage-visuals-burn-poster.webp"
-              loop
-              muted
-              playsInline
-              preload="none"
-              className="h-full w-full scale-105 object-cover contrast-115"
-            />
-          </div>
-
-          <div
-            ref={secondWrapRef}
-            className="absolute -left-12 top-[60%] h-[360px] w-[600px] opacity-[0.42] mix-blend-screen transition-transform duration-200 will-change-transform sm:h-[420px] sm:w-[740px] lg:left-[2%] lg:h-[480px] lg:w-[860px]"
-            style={{
-              transform:
-                "translate3d(calc(var(--tilt-x) * 58px), calc(var(--tilt-y) * -38px), 0)",
-            }}
-          >
-            <video
-              ref={secondVideoRef}
-              loop
-              muted
-              playsInline
-              preload="none"
-              className="h-full w-full scale-105 object-contain contrast-115"
-            >
-              <source src="/videos/ambient/led-second-clean.webm" type="video/webm" />
-              <source src="/videos/ambient/led-second-loop.mp4" type="video/mp4" />
-            </video>
-          </div>
-        </>
-      )}
     </div>
   );
 }

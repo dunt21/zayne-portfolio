@@ -26,8 +26,8 @@ export function AboutPage() {
               flyer design to turn raw concepts into high-impact stories.
             </p>
 
-            {/* Isolated First Song Shield & Swords (alpha WebM, zero background) */}
-            <div className="relative mt-6 h-52 w-52 sm:h-60 sm:w-60">
+            {/* Isolated First Song Shield & Swords — full crisp presence on desktop & centered on mobile */}
+            <div className="relative mx-auto mt-6 h-44 w-44 sm:h-52 sm:w-52 lg:mx-0 lg:h-56 lg:w-56">
               <AmbientLedStage
                 src="/videos/ambient/led-first-clean.webm"
                 transparent
@@ -66,12 +66,19 @@ export function AboutPage() {
 
       <div className="aurora-divider" />
 
-      {/* Process Section with Open-Flank Last Song Isolated Chains/Emblem */}
+      {/* Process Section with Responsive Last Song Isolated Chains/Emblem */}
       <div className="relative overflow-hidden">
+        <div className="container pt-8 md:hidden">
+          <AmbientLedStage
+            src="/videos/ambient/led-last-clean.webm"
+            transparent
+            className="mx-auto h-32 w-[290px] opacity-85 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)] sm:h-40 sm:w-[360px]"
+          />
+        </div>
         <AmbientLedStage
           src="/videos/ambient/led-last-clean.webm"
           transparent
-          className="absolute right-[4%] top-28 hidden h-[260px] w-[460px] opacity-80 drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] md:block lg:right-[7%] lg:h-[300px] lg:w-[520px]"
+          className="hidden opacity-80 drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] md:block md:absolute md:right-[3%] md:top-10 md:h-40 md:w-[380px] lg:right-[6%] lg:top-8 lg:h-48 lg:w-[460px]"
         />
         <div className="relative z-10">
           <ProcessSection />
