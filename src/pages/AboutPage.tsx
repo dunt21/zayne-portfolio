@@ -1,3 +1,4 @@
+import { AmbientLedStage } from "@/components/AmbientLedStage";
 import { ProcessSection } from "@/components/ProcessSection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ToolsMarquee } from "@/components/ToolsMarquee";
@@ -7,11 +8,11 @@ export function AboutPage() {
   return (
     <>
       {/* Clean 2-Column Editorial Bio + Rounded Portrait */}
-      <section className="py-16 sm:py-24">
-        <div className="container grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
-          {/* Left: Name, Disciplines, Bio, Outlined Contacts Pill */}
-          <div className="max-w-xl">
-            <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
+      <section className="relative overflow-hidden py-16 sm:py-24">
+        <div className="container relative z-10 grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Left: Name, Disciplines, Bio + Unoccluded First Song LED Visual Accent */}
+          <div className="relative max-w-xl">
+            <h1 className="inline-block bg-gradient-to-r from-[#ecfdf5] via-[#6ee7b7] to-[#10b981] bg-clip-text font-display text-4xl font-semibold tracking-tight text-transparent sm:text-5xl">
               Dir.Zayne
             </h1>
             <p className="mt-2.5 text-sm font-medium text-muted-foreground sm:text-base">
@@ -24,6 +25,15 @@ export function AboutPage() {
               beat-driven video editing, kinetic motion graphics, and sharp
               flyer design to turn raw concepts into high-impact stories.
             </p>
+
+            {/* Isolated First Song Shield & Swords (alpha WebM, zero background) */}
+            <div className="relative mt-6 h-52 w-52 sm:h-60 sm:w-60">
+              <AmbientLedStage
+                src="/videos/ambient/led-first-clean.webm"
+                transparent
+                className="h-full w-full opacity-90 drop-shadow-[0_12px_30px_rgba(110,231,183,0.18)]"
+              />
+            </div>
           </div>
 
           {/* Right: Clean Rounded Portrait Card */}
@@ -56,7 +66,17 @@ export function AboutPage() {
 
       <div className="aurora-divider" />
 
-      <ProcessSection />
+      {/* Process Section with Open-Flank Last Song Isolated Chains/Emblem */}
+      <div className="relative overflow-hidden">
+        <AmbientLedStage
+          src="/videos/ambient/led-last-clean.webm"
+          transparent
+          className="absolute right-[4%] top-28 hidden h-[260px] w-[460px] opacity-80 drop-shadow-[0_12px_32px_rgba(0,0,0,0.65)] md:block lg:right-[7%] lg:h-[300px] lg:w-[520px]"
+        />
+        <div className="relative z-10">
+          <ProcessSection />
+        </div>
+      </div>
 
       <div className="aurora-divider" />
 

@@ -49,36 +49,27 @@ export function ProjectCard({ project, onPreview }: ProjectCardProps) {
         </button>
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-3 px-0.5">
-        <div className="min-w-0">
-          <Link
-            to={`/work/project/${project.slug}`}
-            className="block truncate font-display text-lg font-semibold leading-snug text-foreground transition-colors hover:text-primary"
-          >
-            {project.title}
-          </Link>
-
-          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted-foreground">
-            <div className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 shrink-0 text-primary/80" />
-              <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-foreground">
-                  {project.duration}
-                </p>
-                <p className="text-[10px] text-muted-foreground">
-                  {isVideo ? "Runtime" : "Quality"}
-                </p>
-              </div>
+      <div className="mt-3.5 flex items-center justify-between gap-3 px-0.5">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-muted-foreground">
+          <div className="flex items-center gap-1.5">
+            <Clock className="h-3.5 w-3.5 shrink-0 text-primary/80" />
+            <div className="leading-tight">
+              <p className="text-[11px] font-semibold text-foreground">
+                {project.duration}
+              </p>
+              <p className="text-[10px] text-muted-foreground">
+                {isVideo ? "Runtime" : "Quality"}
+              </p>
             </div>
+          </div>
 
-            <div className="flex items-center gap-1.5">
-              <Maximize2 className="h-3.5 w-3.5 shrink-0 text-primary/80" />
-              <div className="leading-tight">
-                <p className="text-[11px] font-semibold text-foreground">
-                  {project.aspectRatio}
-                </p>
-                <p className="text-[10px] text-muted-foreground">Format</p>
-              </div>
+          <div className="flex items-center gap-1.5">
+            <Maximize2 className="h-3.5 w-3.5 shrink-0 text-primary/80" />
+            <div className="leading-tight">
+              <p className="text-[11px] font-semibold text-foreground">
+                {project.aspectRatio}
+              </p>
+              <p className="text-[10px] text-muted-foreground">Format</p>
             </div>
           </div>
         </div>

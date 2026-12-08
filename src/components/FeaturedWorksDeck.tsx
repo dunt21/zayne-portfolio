@@ -21,7 +21,27 @@ interface FeaturedWorksDeckProps {
   onPreview: (project: ProjectItem) => void;
 }
 
-type DeckPosition = "back-far" | "back-near" | "left" | "right" | "center";
+type DeckPosition =
+  | "back-far"
+  | "back-near"
+  | "left"
+  | "right"
+  | "center"
+  | "back-hidden";
+
+function getDeckPosition(
+  index: number,
+  activeIndex: number,
+  total: number
+): DeckPosition {
+  const offset = (index - activeIndex + total) % total;
+  if (offset === 0) return "center";
+  if (offset === 1) return "right";
+  if (offset === total - 1) return "left";
+  if (offset === 2) return "back-near";
+  if (offset === 3) return "back-far";
+  return "back-hidden";
+}
 
 function DeckCard({
   project,
@@ -61,7 +81,7 @@ function DeckCard({
       className={cn(
         "works-vault-card flex w-full max-w-[350px] flex-col rounded-[24px] p-4 select-none sm:max-w-[360px]",
         position === "center" &&
-          "works-vault-card-center relative z-30 mx-auto lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-0 lg:scale-100",
+          "works-vault-card-center relative z-30 mx-auto opacity-100 lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rotate-0 lg:scale-100",
         position === "left" &&
           "hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:z-20 lg:-translate-x-[calc(50%+190px)] lg:-translate-y-[calc(50%-14px)] lg:-rotate-[8deg] lg:scale-[0.94] lg:opacity-90 lg:cursor-pointer lg:hover:-translate-x-[calc(50%+208px)] lg:hover:-rotate-[10deg] lg:hover:opacity-100",
         position === "right" &&
@@ -69,7 +89,9 @@ function DeckCard({
         position === "back-near" &&
           "pointer-events-none hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:z-10 lg:-translate-x-1/2 lg:-translate-y-[calc(50%+16px)] lg:scale-[0.96] lg:opacity-75",
         position === "back-far" &&
-          "pointer-events-none hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:z-0 lg:-translate-x-1/2 lg:-translate-y-[calc(50%+30px)] lg:scale-[0.91] lg:opacity-45"
+          "pointer-events-none hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:z-0 lg:-translate-x-1/2 lg:-translate-y-[calc(50%+30px)] lg:scale-[0.91] lg:opacity-45",
+        position === "back-hidden" &&
+          "pointer-events-none hidden lg:flex lg:absolute lg:left-1/2 lg:top-1/2 lg:-z-10 lg:-translate-x-1/2 lg:-translate-y-[calc(50%+38px)] lg:scale-[0.86] lg:opacity-0"
       )}
     >
       {/* Top Card Bar */}
@@ -202,11 +224,6 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const total = FEATURED_PROJECTS.length;
 
-  const leftIndex = (activeIndex - 1 + total) % total;
-  const rightIndex = (activeIndex + 1) % total;
-  const backNearIndex = (activeIndex + 2) % total;
-  const backFarIndex = (activeIndex + 3) % total;
-
   const activeProject = FEATURED_PROJECTS[activeIndex];
   const isVideo = activeProject.mediaType === "video";
 
@@ -251,38 +268,20 @@ export function FeaturedWorksDeck({ onPreview }: FeaturedWorksDeckProps) {
           </div>
         </div>
 
-        {/* Overlapping Fanned Card Stack Stage */}
+        {/* Overlapping Fanned Card Stack Stage (keyed by slug for smooth gliding transitions) */}
         <div className="relative mx-auto flex items-center justify-center py-6 lg:h-[470px] lg:max-w-[820px]">
-          <DeckCard
-            project={FEATURED_PROJECTS[backFarIndex]}
-            position="back-far"
-            onSelect={() => {}}
-            onPreview={onPreview}
-          />
-          <DeckCard
-            project={FEATURED_PROJECTS[backNearIndex]}
-            position="back-near"
-            onSelect={() => {}}
-            onPreview={onPreview}
-          />
-          <DeckCard
-            project={FEATURED_PROJECTS[leftIndex]}
-            position="left"
-            onSelect={() => setActiveIndex(leftIndex)}
-            onPreview={onPreview}
-          />
-          <DeckCard
-            project={FEATURED_PROJECTS[rightIndex]}
-            position="right"
-            onSelect={() => setActiveIndex(rightIndex)}
-            onPreview={onPreview}
-          />
-          <DeckCard
-            project={activeProject}
-            position="center"
-            onSelect={() => {}}
-            onPreview={onPreview}
-          />
+          {FEATURED_PROJECTS.map((project, idx) => {
+            const position = getDeckPosition(idx, activeIndex, total);
+            return (
+              <DeckCard
+                key={project.slug}
+                project={project}
+                position={position}
+                onSelect={() => setActiveIndex(idx)}
+                onPreview={onPreview}
+              />
+            );
+          })}
         </div>
 
         {/* Bottom Deck Controls + Active Project Actions */}

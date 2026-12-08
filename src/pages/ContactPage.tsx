@@ -96,9 +96,9 @@ export function ContactPage() {
   };
 
   return (
-    <section className="py-16 sm:py-20">
-      <div className="container grid items-start gap-12 lg:grid-cols-2">
-        <div>
+    <section className="relative overflow-hidden py-16 sm:py-20">
+      <div className="container relative z-10 grid items-start gap-12 lg:grid-cols-2">
+        <div className="relative">
           <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Contact
           </p>

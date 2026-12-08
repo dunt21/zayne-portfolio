@@ -1,8 +1,9 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Play } from "lucide-react";
 
 import { DeferredSection } from "@/components/DeferredSection";
+import { HeroAuroraStage } from "@/components/HeroAuroraStage";
 import { ServicesSection } from "@/components/ServicesSection";
 import { Button } from "@/components/ui/button";
 import { STUDIO_CONTACT } from "@/data/contact";
@@ -32,28 +33,74 @@ const ProjectPreviewDialog = lazy(() =>
 
 export function HomePage() {
   const [activePreview, setActivePreview] = useState<ProjectItem | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const currentYear = new Date().getFullYear();
+
+  // Smooth cursor-reactive parallax on Hero stage
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const finePointer = window.matchMedia(
+      "(hover: hover) and (pointer: fine)"
+    ).matches;
+    if (reducedMotion || !finePointer) return;
+
+    let targetX = 0;
+    let targetY = 0;
+    let smoothX = 0;
+    let smoothY = 0;
+    let frameId = 0;
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      const rect = hero.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+      targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    };
+
+    const onPointerLeave = () => {
+      targetX = 0;
+      targetY = 0;
+    };
+
+    hero.addEventListener("pointermove", onPointerMove, { passive: true });
+    hero.addEventListener("pointerleave", onPointerLeave);
+
+    const tick = () => {
+      smoothX += (targetX - smoothX) * 0.065;
+      smoothY += (targetY - smoothY) * 0.065;
+      hero.style.setProperty("--hx", smoothX.toFixed(4));
+      hero.style.setProperty("--hy", smoothY.toFixed(4));
+      frameId = window.requestAnimationFrame(tick);
+    };
+
+    frameId = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      hero.removeEventListener("pointermove", onPointerMove);
+      hero.removeEventListener("pointerleave", onPointerLeave);
+    };
+  }, []);
 
   return (
     <>
       {/* Editorial Full-Bleed Hero */}
-      <section className="relative -mt-[72px] flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 sm:pt-28">
-        <img
-          src={HERO_MEDIA.backgroundUrl}
-          srcSet={HERO_MEDIA.backgroundSrcSet}
-          sizes="100vw"
-          width={HERO_MEDIA.backgroundWidth}
-          height={HERO_MEDIA.backgroundHeight}
-          loading="eager"
-          decoding="async"
-          alt=""
-          aria-hidden="true"
-          className="hero-bg-image-fade pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-90"
-        />
-        <div
-          aria-hidden="true"
-          className="hero-bg-overlay pointer-events-none absolute inset-0"
-        />
+      <section
+        ref={heroRef}
+        className="relative -mt-[72px] flex min-h-[100svh] flex-col justify-between overflow-hidden pt-24 sm:pt-28"
+        style={
+          {
+            "--hx": "0",
+            "--hy": "0",
+          } as React.CSSProperties
+        }
+      >
+        <HeroAuroraStage />
 
         {/* Top Headline Block */}
         <div className="container relative z-20 animate-hero-fade-up pt-2 sm:pt-4">
@@ -61,7 +108,7 @@ export function HomePage() {
             Hey <span aria-hidden="true">👋</span>, I&apos;m a Creative Director
             &amp; Motion Designer
           </p>
-          <h1 className="font-display text-[clamp(3.2rem,11.2vw,8.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-primary">
+          <h1 className="inline-block bg-gradient-to-r from-[#ecfdf5] via-[#6ee7b7] to-[#10b981] bg-clip-text font-display text-[clamp(3.2rem,11.2vw,8.75rem)] font-bold uppercase leading-[0.9] tracking-[-0.03em] text-transparent drop-shadow-[0_0_32px_rgba(110,231,183,0.22)]">
             DIR.ZAYNE
           </h1>
         </div>
@@ -114,7 +161,13 @@ export function HomePage() {
             </div>
 
             {/* Center Column: Client Portrait rising from bottom */}
-            <div className="pointer-events-none order-1 flex items-end justify-center self-end lg:order-2 lg:-mb-10">
+            <div
+              className="pointer-events-none order-1 flex items-end justify-center self-end transition-transform duration-150 will-change-transform lg:order-2 lg:-mb-10"
+              style={{
+                transform:
+                  "translate3d(calc(var(--hx) * 20px), calc(var(--hy) * 12px), 0)",
+              }}
+            >
               <img
                 src={HERO_MEDIA.portraitUrl}
                 srcSet={HERO_MEDIA.portraitSrcSet}

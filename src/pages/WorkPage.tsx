@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { ProjectCard } from "@/components/ProjectCard";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -30,6 +30,7 @@ const VALID_CATEGORIES = new Set<FilterCategory>([
 
 export function WorkPage() {
   const { category } = useParams<{ category?: string }>();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [activePreview, setActivePreview] = useState<ProjectItem | null>(null);
   const [activeSubFolder, setActiveSubFolder] = useState<string>("all");
@@ -40,9 +41,22 @@ export function WorkPage() {
       ? (resolvedParam as FilterCategory)
       : "all";
 
+  const subFolders = useMemo(
+    () =>
+      currentCategory === "all"
+        ? []
+        : CATEGORY_SUBFOLDERS[currentCategory],
+    [currentCategory]
+  );
+
   useEffect(() => {
+    const requestedSub = searchParams.get("sub");
+    if (requestedSub && subFolders.includes(requestedSub)) {
+      setActiveSubFolder(requestedSub);
+      return;
+    }
     setActiveSubFolder("all");
-  }, [currentCategory]);
+  }, [currentCategory, searchParams, subFolders]);
 
   const meta = CATEGORY_META[currentCategory];
 
@@ -51,14 +65,6 @@ export function WorkPage() {
       currentCategory === "all"
         ? PROJECTS
         : PROJECTS.filter((project) => project.category === currentCategory),
-    [currentCategory]
-  );
-
-  const subFolders = useMemo(
-    () =>
-      currentCategory === "all"
-        ? []
-        : CATEGORY_SUBFOLDERS[currentCategory],
     [currentCategory]
   );
 

@@ -85,19 +85,34 @@
 
 @keyframes hero-portrait-rise {
   0% {
-    transform: translate3d(0, 28px, 0) scale(0.985);
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.975);
   }
   100% {
+    opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 @keyframes hero-fade-up {
   0% {
-    transform: translate3d(0, 14px, 0);
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
   }
   100% {
+    opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-stage-mount {
+  0% {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 
@@ -142,15 +157,19 @@
 }
 
 .animate-hero-portrait-rise {
-  animation: hero-portrait-rise 1.05s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-portrait-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
 }
 
 .animate-hero-fade-up {
-  animation: hero-fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 
 .animate-hero-fade-up-delay {
-  animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  animation: hero-fade-up 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+}
+
+.animate-hero-stage-mount {
+  animation: hero-stage-mount 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .animate-scroll-line {
@@ -163,6 +182,70 @@
 
 .animate-marquee-come {
   animation: marquee-come 26s linear infinite;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin-slow {
+  animation: orbit-spin 54s linear infinite;
+  transform-origin: center;
+}
+
+.orbit-spin-reverse {
+  animation: orbit-spin 38s linear infinite reverse;
+  transform-origin: center;
+}
+
+.hero-circle-spin {
+  animation: orbit-spin 18s linear infinite;
+  transform-origin: center;
+}
+
+.hero-circle-spin-reverse {
+  animation: orbit-spin 22s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes hero-aurora-breathe {
+  0%,
+  100% {
+    filter: brightness(0.95) saturate(1);
+  }
+  50% {
+    filter: brightness(1.16) saturate(1.15);
+  }
+}
+
+.animate-hero-aurora-breathe {
+  animation: hero-aurora-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(32px, -30px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-26px, 22px, 0) scale(0.96);
+  }
+}
+
+.animate-ambient-drift {
+  animation: ambient-drift 13s ease-in-out infinite;
+}
+
+.animate-ambient-drift-reverse {
+  animation: ambient-drift 16s ease-in-out infinite reverse;
 }
 
 .below-fold-section {
@@ -188,9 +271,17 @@
   .animate-hero-portrait-rise,
   .animate-hero-fade-up,
   .animate-hero-fade-up-delay,
+  .animate-hero-stage-mount,
   .animate-scroll-line,
   .animate-marquee-go,
-  .animate-marquee-come {
+  .animate-marquee-come,
+  .orbit-spin-slow,
+  .orbit-spin-reverse,
+  .hero-circle-spin,
+  .hero-circle-spin-reverse,
+  .animate-hero-aurora-breathe,
+  .animate-ambient-drift,
+  .animate-ambient-drift-reverse {
     animation: none;
   }
 }

@@ -213,8 +213,8 @@ export function LiveMotionStage({
         <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/40 bg-black/70 text-primary shadow-lg">
           <FileText className="h-6 w-6" />
         </div>
-        <p className="relative z-10 mt-3 font-display text-base font-semibold text-foreground">
-          {project.title}
+        <p className="relative z-10 mt-3 font-display text-sm font-semibold text-foreground">
+          {project.subCategory}
         </p>
         <span className="relative z-10 mt-1 text-[11px] font-medium uppercase tracking-widest text-primary">
           Vector Brand Sheet &bull; PDF

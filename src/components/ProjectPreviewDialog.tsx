@@ -333,10 +333,10 @@ export function ProjectPreviewDialog({
             <div className="mt-2.5 flex items-center justify-between gap-4 rounded-[18px] border border-white/10 bg-[#101512] px-5 py-3.5">
               <div className="min-w-0">
                 <p className="truncate font-display text-sm font-semibold text-foreground sm:text-base">
-                  {project.title}
+                  {project.subCategory}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {project.subCategory} &bull; {project.aspectRatio}
+                  {project.aspectRatio} &bull; {project.duration}
                 </p>
               </div>
 
